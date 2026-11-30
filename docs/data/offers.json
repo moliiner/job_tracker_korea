@@ -1,36 +1,16 @@
 {
-  "generated_at": "2026-11-29T18:27:53.592668",
+  "generated_at": "2026-11-30T23:04:26.856776",
   "threshold": 50,
   "top_offers": [
     {
       "company": "42dot",
-      "title": "AI Engineer (Navigation Agent)",
-      "link": "https://jooble.org/jdp/7068652487696229552",
-      "source": "Jooble",
-      "match_score": 81,
-      "visa_likelihood": 65.0,
-      "role_category": "ai_engineer",
-      "reasoning": "Role is AI Engineer focused on LLM fine-tuning and agent development—a significant pivot from candidate's current ERP/SQL/data integration background. Positive factors: candidate has CS degree, English proficiency (C1), Korean conversational skills with TOPIK in progress, demonstrated interest in data/AI transition via active Coursera certifications, and 42dot is a South Korean company likely open to visa sponsorship for specialized talent. Negative factors: candidate lacks direct LLM, NLP, or machine learning engineering experience; no portfolio of AI/ML projects; experience is primarily in backend systems integration and ERP platforms rather than AI model development; would require significant upskilling in deep learning frameworks, prompt engineering, and LLM workflows. Candidate appears motivated and location-aligned but technically underprepared for immediate AI Engineer role—better suited for junior/entry-level AI positions or data roles first as stepping stone."
-    },
-    {
-      "company": "42dot",
-      "title": "AI Engineer (Personalized & Proactive Agent)",
-      "link": "https://jooble.org/jdp/6913407334156542936",
+      "title": "Deep Learning Engineer (음성 합성 개발)",
+      "link": "https://jooble.org/jdp/7769289464497079764",
       "source": "Jooble",
       "match_score": 60,
-      "visa_likelihood": 0.7,
+      "visa_likelihood": 0.0,
       "role_category": "ai_engineer",
-      "reasoning": "The candidate has a Computer Engineering degree and speaks English fluently, making them education and language-compatible. However, there is a significant skill gap: the role requires AI/LLM engineering expertise (Gleo AI is an LLM-based voice agent for Hyundai vehicles), while the candidate's background is primarily in ERP systems, SQL integration, and backend development (.NET, Java). The candidate is actively pursuing data analytics certifications and has fintech microservices experience, but lacks demonstrated experience with LLMs, NLP, voice AI agents, or production AI systems. The candidate's Korean language skills (conversational, TOPIK in preparation) are below the likely requirement for a South Korea-based AI Engineer role at a major automotive tech company. The candidate's immediate availability and expressed interest in the Korean tech industry are positive signals, and Hyundai's international hiring practices suggest visa sponsorship is likely. The role aligns with the candidate's stated career transition goals toward AI/data roles, but the technical skill mismatch is substantial."
-    },
-    {
-      "company": "42dot",
-      "title": "AI Engineer (Self-Evolving Agent)",
-      "link": "https://jooble.org/jdp/-7419526955933348179",
-      "source": "Jooble",
-      "match_score": 60,
-      "visa_likelihood": 0.7,
-      "role_category": "ai_engineer",
-      "reasoning": "Role is AI Engineer focused on LLM-based voice agents for automotive applications. Candidate has Computer Engineering degree (match), English proficiency (C1), and conversational Korean with TOPIK preparation (target language). However, significant skill gap exists: candidate's background is primarily backend/database/ERP systems (.NET, SQL Server, VB.NET) with only brief fintech microservices experience, lacking demonstrated LLM, NLP, or production AI agent development expertise. Candidate is actively pursuing data analytics certifications but not AI/ML-focused credentials. Sejong University experience and Korean language commitment show strong Korea-market alignment and visa sponsorship likelihood is moderate-to-high for a Korean conglomerate subsidiary (Hyundai Group). The role requires transforming research-level AI into production systems—candidate's production incident resolution and system design experience is valuable, but lack of deep AI/ML portfolio is a substantial weakness for this specialized AI engineer position."
+      "reasoning": "The role is a Deep Learning Engineer focused on Text-to-Speech and Neural Audio Codec development, which is a specialized AI/ML position. While the candidate has a Computer Engineering degree and strong software development background (suitable foundation), there is a significant skills gap: the candidate lacks explicit deep learning, neural networks, speech processing, or audio engineering experience. The CV shows data integration and backend development expertise, not the machine learning research/implementation focus this role requires. The job posting is in Korean and contains no explicit language requirements or visa sponsorship information, making it unclear if the company supports foreigners. The candidate's conversational Korean and stated interest in Korean tech roles are positive signals, but the deep technical mismatch and lack of ML portfolio/experience substantially limit fit. This is a high-risk application unless the candidate has undisclosed deep learning projects or can demonstrate rapid upskilling."
     },
     {
       "company": "42dot",
@@ -40,59 +20,29 @@
       "match_score": 55,
       "visa_likelihood": 0.6,
       "role_category": "ai_engineer",
-      "reasoning": "Role requires 3+ years of AI/ML engineering experience; candidate has only 2 years of software engineering with minimal AI/ML exposure. Candidate's background is primarily in ERP systems, SQL, .NET, and fintech (Java/React), not Python-based AI applications or data pipelines. No demonstrated machine learning or AI model development experience. However, strong match factors exist: (1) Computer Engineering degree aligns with requirements, (2) Candidate explicitly targets South Korea and is learning Korean, (3) 42dot is a Korean autonomous driving company likely open to visa sponsorship for qualified candidates, (4) Candidate has Python skills mentioned in CV indirectly through Java/React background. Major gap: candidate lacks the 3+ years of AI/ML/Python pipeline experience this role requires. This is an aspirational stretch role given candidate's stated transition into data analytics rather than AI engineering. Foreigner-friendly signal is high given 42dot's autonomous driving focus and international talent needs in South Korea's tech sector."
+      "reasoning": "Role is AI Agent Engineer requiring 3+ years in Software Engineering, ML, or AI application development. Candidate has 2+ years software engineering experience but lacks demonstrated ML/AI project work and Python expertise. CV shows .NET, React, Java, and SQL focus with only beginner-level data analytics certifications in progress. No prior autonomous driving, agent systems, or data pipeline design experience evident. Korean language requirement is partially met (conversational, TOPIK in progress). Candidate's South Korea target, visa sponsorship likelihood, and engineering degree are positive alignment factors. However, significant technical skill gap in required Python-based AI applications and 3+ years experience requirement makes this a stretch match. Candidate would benefit from completing data analytics certifications and building demonstrable Python ML/AI portfolio projects before applying."
     },
     {
       "company": "42dot",
-      "title": "LLM Engineer (LLM Training)",
-      "link": "https://jooble.org/jdp/7901027144594326972",
+      "title": "Senior Release Engineer",
+      "link": "https://jooble.org/jdp/2626436682293877429",
       "source": "Jooble",
-      "match_score": 55,
+      "match_score": 50,
       "visa_likelihood": 0.6,
-      "role_category": "ai_engineer",
-      "reasoning": "Role category matches candidate's target (AI/Data roles), and company is in South Korea (target location). Candidate has CS degree and speaks Korean conversationally. However, significant skill gaps exist: role requires deep LLM training expertise (pre-training, post-training pipelines, model optimization), while candidate's background is primarily in SQL, ERP systems, and backend engineering with only foundational data science coursework in progress. No explicit ML/DL framework experience (PyTorch, TensorFlow, Hugging Face) mentioned. Candidate lacks production LLM experience and advanced ML methodologies. Korean language requirement is conversational in candidate's profile, but professional technical Korean for LLM research likely required. Visa sponsorship likelihood moderately positive as 42dot is a major South Korean autonomous vehicle AI company that hires foreigners, but candidate would need significant upskilling in deep learning to be competitive. Role represents aspirational move rather than strong technical fit."
-    },
-    {
-      "company": "42dot",
-      "title": "Deep Learning Engineer (음성 합성 개발)",
-      "link": "https://jooble.org/jdp/7769289464497079764",
-      "source": "Jooble",
-      "match_score": 55,
-      "visa_likelihood": 0.0,
-      "role_category": "ai_engineer",
-      "reasoning": "Critical mismatch between candidate profile and role requirements. Javier is a Software Engineer with strong SQL, .NET, and ERP/WMS integration background, actively pursuing data analytics certifications (Google Analytics, Tableau). The 42dot role is a Deep Learning Engineer focused on advanced TTS and Neural Audio Codec research - requiring specialized ML/AI expertise in speech synthesis, neural networks, and audio processing. Javier has no demonstrated experience in deep learning, audio processing, NLP, or machine learning frameworks (TensorFlow, PyTorch, etc.). While Javier seeks data/AI roles and has Java/microservices experience, this position targets ML researchers with domain expertise in speech technology, not data analysts or backend engineers. Job description lacks explicit education requirements, language specifications, visa sponsorship info, and location details (marked N/D). Candidate's Korean language skills (conversational + TOPIK preparation) are relevant for South Korea positioning but insufficient to bridge the fundamental technical gap. This is a poor fit requiring significant upskilling in deep learning and speech synthesis domains."
+      "role_category": "other",
+      "reasoning": "This Senior Release Engineer role at 42dot is a infrastructure/DevOps position focused on autonomous vehicle software release lifecycle, OTA pipelines, and CI/CD orchestration. While Javier has solid .NET/SQL/cloud experience and AWS familiarity, the role requires deep expertise in C++, Python, containerization (Docker/Kubernetes), and Linux systems engineering—areas where his CV shows minimal evidence. The candidate explicitly targets Data/AI roles and is pursuing data analytics certifications, making this a significant career pivot away from his stated goals. However, positive signals include: 42dot's South Korea location matching his target market, his English proficiency meeting likely requirements, and his AWS experience providing some foundation. The role may require Korean language skills for collaboration with Korean teams. Education match is good (Computer Engineering degree). Overall match is low due to skill mismatch against stated career aspirations and technical specialization gap, though visa sponsorship likelihood is moderate given the company's international hiring practices in autonomous driving."
     }
   ],
   "today_all": [
     {
       "company": "42dot",
-      "title": "AI Engineer (Navigation Agent)",
-      "link": "https://jooble.org/jdp/7068652487696229552",
-      "source": "Jooble",
-      "match_score": 81,
-      "visa_likelihood": 65.0,
-      "role_category": "ai_engineer",
-      "reasoning": "Role is AI Engineer focused on LLM fine-tuning and agent development—a significant pivot from candidate's current ERP/SQL/data integration background. Positive factors: candidate has CS degree, English proficiency (C1), Korean conversational skills with TOPIK in progress, demonstrated interest in data/AI transition via active Coursera certifications, and 42dot is a South Korean company likely open to visa sponsorship for specialized talent. Negative factors: candidate lacks direct LLM, NLP, or machine learning engineering experience; no portfolio of AI/ML projects; experience is primarily in backend systems integration and ERP platforms rather than AI model development; would require significant upskilling in deep learning frameworks, prompt engineering, and LLM workflows. Candidate appears motivated and location-aligned but technically underprepared for immediate AI Engineer role—better suited for junior/entry-level AI positions or data roles first as stepping stone."
-    },
-    {
-      "company": "42dot",
-      "title": "AI Engineer (Personalized & Proactive Agent)",
-      "link": "https://jooble.org/jdp/6913407334156542936",
+      "title": "Deep Learning Engineer (음성 합성 개발)",
+      "link": "https://jooble.org/jdp/7769289464497079764",
       "source": "Jooble",
       "match_score": 60,
-      "visa_likelihood": 0.7,
+      "visa_likelihood": 0.0,
       "role_category": "ai_engineer",
-      "reasoning": "The candidate has a Computer Engineering degree and speaks English fluently, making them education and language-compatible. However, there is a significant skill gap: the role requires AI/LLM engineering expertise (Gleo AI is an LLM-based voice agent for Hyundai vehicles), while the candidate's background is primarily in ERP systems, SQL integration, and backend development (.NET, Java). The candidate is actively pursuing data analytics certifications and has fintech microservices experience, but lacks demonstrated experience with LLMs, NLP, voice AI agents, or production AI systems. The candidate's Korean language skills (conversational, TOPIK in preparation) are below the likely requirement for a South Korea-based AI Engineer role at a major automotive tech company. The candidate's immediate availability and expressed interest in the Korean tech industry are positive signals, and Hyundai's international hiring practices suggest visa sponsorship is likely. The role aligns with the candidate's stated career transition goals toward AI/data roles, but the technical skill mismatch is substantial."
-    },
-    {
-      "company": "42dot",
-      "title": "AI Engineer (Self-Evolving Agent)",
-      "link": "https://jooble.org/jdp/-7419526955933348179",
-      "source": "Jooble",
-      "match_score": 60,
-      "visa_likelihood": 0.7,
-      "role_category": "ai_engineer",
-      "reasoning": "Role is AI Engineer focused on LLM-based voice agents for automotive applications. Candidate has Computer Engineering degree (match), English proficiency (C1), and conversational Korean with TOPIK preparation (target language). However, significant skill gap exists: candidate's background is primarily backend/database/ERP systems (.NET, SQL Server, VB.NET) with only brief fintech microservices experience, lacking demonstrated LLM, NLP, or production AI agent development expertise. Candidate is actively pursuing data analytics certifications but not AI/ML-focused credentials. Sejong University experience and Korean language commitment show strong Korea-market alignment and visa sponsorship likelihood is moderate-to-high for a Korean conglomerate subsidiary (Hyundai Group). The role requires transforming research-level AI into production systems—candidate's production incident resolution and system design experience is valuable, but lack of deep AI/ML portfolio is a substantial weakness for this specialized AI engineer position."
+      "reasoning": "The role is a Deep Learning Engineer focused on Text-to-Speech and Neural Audio Codec development, which is a specialized AI/ML position. While the candidate has a Computer Engineering degree and strong software development background (suitable foundation), there is a significant skills gap: the candidate lacks explicit deep learning, neural networks, speech processing, or audio engineering experience. The CV shows data integration and backend development expertise, not the machine learning research/implementation focus this role requires. The job posting is in Korean and contains no explicit language requirements or visa sponsorship information, making it unclear if the company supports foreigners. The candidate's conversational Korean and stated interest in Korean tech roles are positive signals, but the deep technical mismatch and lack of ML portfolio/experience substantially limit fit. This is a high-risk application unless the candidate has undisclosed deep learning projects or can demonstrate rapid upskilling."
     },
     {
       "company": "42dot",
@@ -102,27 +52,17 @@
       "match_score": 55,
       "visa_likelihood": 0.6,
       "role_category": "ai_engineer",
-      "reasoning": "Role requires 3+ years of AI/ML engineering experience; candidate has only 2 years of software engineering with minimal AI/ML exposure. Candidate's background is primarily in ERP systems, SQL, .NET, and fintech (Java/React), not Python-based AI applications or data pipelines. No demonstrated machine learning or AI model development experience. However, strong match factors exist: (1) Computer Engineering degree aligns with requirements, (2) Candidate explicitly targets South Korea and is learning Korean, (3) 42dot is a Korean autonomous driving company likely open to visa sponsorship for qualified candidates, (4) Candidate has Python skills mentioned in CV indirectly through Java/React background. Major gap: candidate lacks the 3+ years of AI/ML/Python pipeline experience this role requires. This is an aspirational stretch role given candidate's stated transition into data analytics rather than AI engineering. Foreigner-friendly signal is high given 42dot's autonomous driving focus and international talent needs in South Korea's tech sector."
+      "reasoning": "Role is AI Agent Engineer requiring 3+ years in Software Engineering, ML, or AI application development. Candidate has 2+ years software engineering experience but lacks demonstrated ML/AI project work and Python expertise. CV shows .NET, React, Java, and SQL focus with only beginner-level data analytics certifications in progress. No prior autonomous driving, agent systems, or data pipeline design experience evident. Korean language requirement is partially met (conversational, TOPIK in progress). Candidate's South Korea target, visa sponsorship likelihood, and engineering degree are positive alignment factors. However, significant technical skill gap in required Python-based AI applications and 3+ years experience requirement makes this a stretch match. Candidate would benefit from completing data analytics certifications and building demonstrable Python ML/AI portfolio projects before applying."
     },
     {
       "company": "42dot",
-      "title": "LLM Engineer (LLM Training)",
-      "link": "https://jooble.org/jdp/7901027144594326972",
+      "title": "Senior Release Engineer",
+      "link": "https://jooble.org/jdp/2626436682293877429",
       "source": "Jooble",
-      "match_score": 55,
+      "match_score": 50,
       "visa_likelihood": 0.6,
-      "role_category": "ai_engineer",
-      "reasoning": "Role category matches candidate's target (AI/Data roles), and company is in South Korea (target location). Candidate has CS degree and speaks Korean conversationally. However, significant skill gaps exist: role requires deep LLM training expertise (pre-training, post-training pipelines, model optimization), while candidate's background is primarily in SQL, ERP systems, and backend engineering with only foundational data science coursework in progress. No explicit ML/DL framework experience (PyTorch, TensorFlow, Hugging Face) mentioned. Candidate lacks production LLM experience and advanced ML methodologies. Korean language requirement is conversational in candidate's profile, but professional technical Korean for LLM research likely required. Visa sponsorship likelihood moderately positive as 42dot is a major South Korean autonomous vehicle AI company that hires foreigners, but candidate would need significant upskilling in deep learning to be competitive. Role represents aspirational move rather than strong technical fit."
-    },
-    {
-      "company": "42dot",
-      "title": "Deep Learning Engineer (음성 합성 개발)",
-      "link": "https://jooble.org/jdp/7769289464497079764",
-      "source": "Jooble",
-      "match_score": 55,
-      "visa_likelihood": 0.0,
-      "role_category": "ai_engineer",
-      "reasoning": "Critical mismatch between candidate profile and role requirements. Javier is a Software Engineer with strong SQL, .NET, and ERP/WMS integration background, actively pursuing data analytics certifications (Google Analytics, Tableau). The 42dot role is a Deep Learning Engineer focused on advanced TTS and Neural Audio Codec research - requiring specialized ML/AI expertise in speech synthesis, neural networks, and audio processing. Javier has no demonstrated experience in deep learning, audio processing, NLP, or machine learning frameworks (TensorFlow, PyTorch, etc.). While Javier seeks data/AI roles and has Java/microservices experience, this position targets ML researchers with domain expertise in speech technology, not data analysts or backend engineers. Job description lacks explicit education requirements, language specifications, visa sponsorship info, and location details (marked N/D). Candidate's Korean language skills (conversational + TOPIK preparation) are relevant for South Korea positioning but insufficient to bridge the fundamental technical gap. This is a poor fit requiring significant upskilling in deep learning and speech synthesis domains."
+      "role_category": "other",
+      "reasoning": "This Senior Release Engineer role at 42dot is a infrastructure/DevOps position focused on autonomous vehicle software release lifecycle, OTA pipelines, and CI/CD orchestration. While Javier has solid .NET/SQL/cloud experience and AWS familiarity, the role requires deep expertise in C++, Python, containerization (Docker/Kubernetes), and Linux systems engineering—areas where his CV shows minimal evidence. The candidate explicitly targets Data/AI roles and is pursuing data analytics certifications, making this a significant career pivot away from his stated goals. However, positive signals include: 42dot's South Korea location matching his target market, his English proficiency meeting likely requirements, and his AWS experience providing some foundation. The role may require Korean language skills for collaboration with Korean teams. Education match is good (Computer Engineering degree). Overall match is low due to skill mismatch against stated career aspirations and technical specialization gap, though visa sponsorship likelihood is moderate given the company's international hiring practices in autonomous driving."
     },
     {
       "company": "42dot",
@@ -132,7 +72,17 @@
       "match_score": 45,
       "visa_likelihood": 0.0,
       "role_category": "other",
-      "reasoning": "This is a Security Engineer role focused on embedded systems, RTOS, ARM architecture, and low-level systems programming. Javier's background is primarily in SQL Server, ERP systems, .NET/VB.NET, React.js, and Java fintech—none of which align with embedded systems, real-time operating systems, ARM architecture, or memory isolation concepts. While Javier has a Computer Engineering degree (matching education requirement), he has zero demonstrated experience in RTOS, embedded systems, ARM processors, or systems-level security. His data analytics aspirations and current skill set are incompatible with this systems/embedded security role. The job description lacks information about visa sponsorship, language requirements, or salary, making sponsorship likelihood unclear but unlikely given typical Korean employer practices. This is a poor match overall."
+      "reasoning": "This is a Security Engineer role focused on embedded systems, real-time operating systems (RTOS), and low-level system architecture (ARM, MPU/MMU, memory isolation). The candidate's background is in ERP systems, SQL Server, .NET/VB.NET, and full-stack web development (React.js, Java microservices). There is minimal technical overlap: the candidate has no demonstrated experience with RTOS, embedded systems, ARM architecture, low-level concurrency primitives (atomic operations, lock-free structures), or systems-level security engineering. While the candidate has a Computer Engineering degree and speaks English/Korean, the role requires highly specialized embedded systems expertise that the candidate does not possess. The candidate's stated career goal is data/AI roles, making this further misaligned. No visa sponsorship information is provided in the job description."
+    },
+    {
+      "company": "42dot",
+      "title": "Media Framework Engineer",
+      "link": "https://jooble.org/jdp/7529773244934435993",
+      "source": "Jooble",
+      "match_score": 45,
+      "visa_likelihood": 0.6,
+      "role_category": "other",
+      "reasoning": "The role is a Media Framework Engineer focused on vehicle OS and autonomous driving systems—a hardware/embedded systems specialization, not a data analyst or AI role as the candidate explicitly targets. While the candidate has a relevant Computer Engineering degree and English proficiency, the job description lacks detail but shows no mention of data analytics, machine learning, or AI work. The candidate's core experience is in ERP systems, SQL, .NET, and business applications, which are substantially different from automotive embedded systems and media framework development. The candidate's interest in Korean tech roles and willingness to relocate are positive signals, and 42dot is likely to sponsor visas for foreign talent. However, the technical skill mismatch (no C++, no embedded systems, no automotive/autonomous driving experience mentioned) and misalignment with the candidate's stated career goal (data/AI roles) significantly lower the match. The brief job description makes it difficult to assess full requirements."
     },
     {
       "company": "42dot",
@@ -140,19 +90,19 @@
       "link": "https://jooble.org/jdp/-3948952745119381578",
       "source": "Jooble",
       "match_score": 45,
-      "visa_likelihood": 0.0,
+      "visa_likelihood": 0.3,
       "role_category": "other",
-      "reasoning": "This is a Vehicle Service Engineer role focused on embedded systems and automotive software (CCOS, WebOS) requiring deep expertise in Rust, C/C++, distributed systems, and messaging protocols like DDS and MQTT. The candidate's background is primarily in backend business systems (.NET, SQL Server, ERP/WMS integration) and fintech (Java/React), with no demonstrated experience in automotive, embedded systems, low-level programming languages (Rust/C/C++), or real-time distributed systems. While the candidate has a compatible CS/Engineering degree and speaks English, the role explicitly requires Korean language proficiency and shows no indication of visa sponsorship. The technology stack and domain expertise are misaligned with the candidate's career trajectory, which is oriented toward data analytics, not embedded automotive software development."
+      "reasoning": "This is a Vehicle Service Engineer role focused on automotive embedded systems (CCOS, WebOS) requiring Rust/C/C++ expertise and distributed systems knowledge. The candidate's background is primarily in .NET, SQL Server, ERP systems, React.js, and Java fintech—none of which align with low-level systems programming or automotive embedded development. The role explicitly requires Rust or C/C++, which the candidate does not list. While the candidate has distributed systems and microservices exposure, this is insufficient for the specialized automotive domain. The role does not explicitly mention visa sponsorship or English-language work environment, only references Korean context, suggesting potential language barrier. The candidate's stated goal is data/AI roles in Korea, not embedded systems engineering. Education match is acceptable (engineering degree), but technical skill mismatch is severe. Very poor fit."
     },
     {
       "company": "42dot",
       "title": "Senior Android Build System Engineer",
       "link": "https://jooble.org/jdp/-622128437374738164",
       "source": "Jooble",
-      "match_score": 40,
+      "match_score": 35,
       "visa_likelihood": 0.6,
       "role_category": "other",
-      "reasoning": "Poor match for candidate's stated goals and experience. The role is a Senior Android Build System Engineer focused on automotive embedded systems (SDV/IVI), requiring deep expertise in Android build infrastructure, Gradle, and embedded systems optimization. Candidate's background is in SQL Server, ERP/WMS integration, .NET, and data analytics—completely orthogonal to Android build systems. While candidate has some Java and microservices experience, there is no evidence of Android platform expertise, build system knowledge (Gradle, Bazel, etc.), or embedded systems work. The role appears to require intermediate-to-advanced Korean language skills for collaboration with Korean development teams, and candidate only has conversational Korean with TOPIK in preparation. The position is located in South Korea (aligning with geographic preference) and 42dot is a known South Korean autonomous vehicle company likely to sponsor visas for senior roles. However, the technical skill gap is substantial and the role does not align with candidate's stated transition goal into data analytics/AI roles. This is a sideways/backward career move from the candidate's current trajectory."
+      "reasoning": "Poor fit for candidate's profile. This is a Senior Android Build System Engineer role focused on Android Automotive for in-vehicle systems (IVI/SDV), requiring deep expertise in Android build systems, build optimization, and embedded systems—none of which align with the candidate's core competencies. Candidate's background is SQL/ERP/data integration (.NET, VB.NET, React.js, Java fintech), not Android or embedded systems engineering. While the candidate has a Computer Engineering degree (education match) and speaks English fluently, the role appears to require Korean language proficiency for collaboration with Korean development teams. The job is in South Korea (candidate's target), which is positive for location preference, and 42dot is a reputable company likely to sponsor visas for senior roles. However, the technical skills gap is substantial—the candidate would need to rapidly upskill in Android build systems, Gradle, and embedded optimization, which contradicts their stated goal of transitioning into data/AI roles. This is a career pivot away from, not toward, the candidate's stated objectives."
     },
     {
       "company": "42dot",
@@ -160,9 +110,29 @@
       "link": "https://jooble.org/jdp/-1404548467853625265",
       "source": "Jooble",
       "match_score": 35,
-      "visa_likelihood": 0.4,
+      "visa_likelihood": 0.0,
       "role_category": "other",
-      "reasoning": "Poor fit for candidate's stated goals and skill set. The role is a System Framework Engineer focused on vehicle OS architecture and fault tolerance frameworks—fundamentally a systems/embedded engineering role, not a data analyst or AI role as the candidate seeks. Candidate's expertise is in SQL, ERP-WMS integration, .NET, and data systems; this role requires deep systems programming and automotive OS knowledge. No explicit language requirements listed, but role is in South Korea with minimal English indicators in job description. Visa sponsorship likelihood moderate given 42dot is a major Korean autonomous vehicle company but no explicit sponsorship confirmation. Education match acceptable (engineering degree relevant), but career trajectory misalignment is severe. Candidate should pursue data analytics or AI roles instead."
+      "reasoning": "Poor match for candidate's stated goals. Role is 'System Framework Engineer' focused on automotive Vehicle OS development (fault tolerance, persistent data stores, system optimization)—not a data analyst, data scientist, or AI role as candidate seeks. Candidate's experience is in ERP/WMS integration, .NET/SQL, and fintech microservices, not embedded systems or automotive firmware. Job description is fragmented and lacks clear technical requirements, language specifications, or visa sponsorship details. No explicit mention of English or Korean language requirements, though Korean role location suggests Korean proficiency may be expected. Education match unknown due to incomplete job description. Location in South Korea aligns with candidate's target, but role fundamentally misaligns with candidate's career transition goal toward data analytics."
+    },
+    {
+      "company": "42dot",
+      "title": "LLM Engineer (LLM Training)",
+      "link": "https://jooble.org/jdp/7901027144594326972",
+      "source": "Jooble",
+      "match_score": 20,
+      "visa_likelihood": 0.0,
+      "role_category": "other",
+      "reasoning": "Parse error"
+    },
+    {
+      "company": "42dot",
+      "title": "AI Engineer (Self-Evolving Agent)",
+      "link": "https://jooble.org/jdp/-7419526955933348179",
+      "source": "Jooble",
+      "match_score": 20,
+      "visa_likelihood": 0.0,
+      "role_category": "other",
+      "reasoning": "Parse error"
     },
     {
       "company": "42dot",
@@ -186,8 +156,8 @@
     },
     {
       "company": "42dot",
-      "title": "Media Framework Engineer",
-      "link": "https://jooble.org/jdp/7529773244934435993",
+      "title": "AI Engineer (Personalized & Proactive Agent)",
+      "link": "https://jooble.org/jdp/6913407334156542936",
       "source": "Jooble",
       "match_score": 20,
       "visa_likelihood": 0.0,
@@ -206,13 +176,13 @@
     },
     {
       "company": "42dot",
-      "title": "Senior Release Engineer",
-      "link": "https://jooble.org/jdp/2626436682293877429",
+      "title": "AI Engineer (Navigation Agent)",
+      "link": "https://jooble.org/jdp/7068652487696229552",
       "source": "Jooble",
       "match_score": 20,
       "visa_likelihood": 0.0,
       "role_category": "other",
-      "reasoning": "The job offer description is incomplete and truncated, providing only the team mission statement without role requirements, responsibilities, qualifications, or technical skills needed. Based on the title 'Senior Release Engineer' and context (autonomous driving, SDV, OTA updates), this appears to be a DevOps/Release Engineering role focused on software deployment pipelines—not aligned with the candidate's stated goal of transitioning to Data/AI roles. The candidate has relevant software engineering experience (.NET, Java, automation, AWS) but lacks demonstrated DevOps/CI-CD pipeline expertise. The offer is in South Korea (candidate's target), which is positive, but no information about visa sponsorship, language requirements, or salary is provided. The truncated description prevents proper evaluation of education requirements and specific technical qualifications. Recommend obtaining the complete job description before proceeding."
+      "reasoning": "Parse error"
     },
     {
       "company": "42dot",
@@ -230,9 +200,9 @@
       "link": "https://jooble.org/jdp/4221275977093771307",
       "source": "Jooble",
       "match_score": 10,
-      "visa_likelihood": 0.6,
+      "visa_likelihood": 0.3,
       "role_category": "other",
-      "reasoning": "This is a Homologation Manager role in automotive/vehicle compliance, requiring expertise in vehicle safety standards, regulatory documentation, and certification processes. The candidate is a Software Engineer with 2+ years in ERP/database systems, fintech development, and data integration—none of which align with automotive homologation, vehicle compliance, or safety certification management. While the candidate has strong technical credentials, speaks English and Korean (conversational), and is willing to relocate to South Korea, the role fundamentally requires automotive industry expertise, regulatory knowledge, and compliance management experience that the candidate does not possess. The role is located in South Korea (candidate's target), which increases visa sponsorship likelihood and signals foreigner-friendliness, but the severe skill mismatch makes this a poor fit. The candidate's data analytics aspirations and technical background are irrelevant to homologation management."
+      "reasoning": "This role is a Homologation Manager focused on vehicle safety compliance, regulatory documentation, and certification processes—a regulatory/compliance function requiring automotive or mechanical engineering expertise, NOT data analytics, AI, or software engineering. The candidate's background is in software engineering, database systems, and data analytics (their stated career goal), making this a poor fit. No explicit language requirements mentioned in the job description. No visa sponsorship information provided, so likelihood is low. Education mismatch: the role requires automotive/mechanical engineering knowledge, not computer engineering. The candidate explicitly seeks data/AI roles in South Korea; this position diverts from their target career path and skill set."
     }
   ]
 }

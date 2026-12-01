@@ -1,9 +1,9 @@
 """
-Capa de acceso a PostgreSQL (Neon) del job tracker.
+PostgreSQL (Neon) access layer for the job tracker.
 
-- Migraciones: ficheros db/migrations/NNN_*.sql, aplicados en orden y registrados
-  en la tabla schema_migrations (cada uno en su propia transacción).
-- La base de datos es la fuente de verdad: qué ofertas se han visto, evaluado y notificado.
+- Migrations: db/migrations/NNN_*.sql files, applied in order and recorded
+  in the schema_migrations table (each one in its own transaction).
+- The database is the source of truth: which offers have been seen, evaluated and notified.
 """
 import logging
 import os
@@ -25,21 +25,21 @@ MIGRATIONS_DIR = Path(__file__).parent / "migrations"
 
 
 # ---------------------------------------------------------------------------
-# Conexión y migraciones
+# Connection and migrations
 # ---------------------------------------------------------------------------
 
 def get_connection():
     url = os.getenv("DATABASE_URL")
     if not url:
-        raise RuntimeError("DATABASE_URL no está definida (ver .env o secrets de GitHub).")
-    # autocommit: cada sentencia suelta se confirma sola y cada `with conn.transaction()`
-    # es una transacción real (sin autocommit serían savepoints de una transacción implícita
-    # que no se confirmaría hasta cerrar la conexión).
+        raise RuntimeError("DATABASE_URL is not set (see .env or the GitHub secrets).")
+    # autocommit: each standalone statement commits on its own and each `with conn.transaction()`
+    # is a real transaction (without autocommit they would be savepoints of an implicit
+    # transaction that would not commit until the connection is closed).
     return psycopg.connect(url, connect_timeout=30, autocommit=True)
 
 
 def run_migrations(conn):
-    """Aplica en orden las migraciones .sql pendientes. Devuelve las aplicadas."""
+    """Applies pending .sql migrations in order. Returns the ones applied."""
     conn.execute("""
         CREATE TABLE IF NOT EXISTS schema_migrations (
             version     TEXT PRIMARY KEY,
@@ -54,7 +54,7 @@ def run_migrations(conn):
         version = path.stem
         if version in applied:
             continue
-        logger.info("DB: aplicando migración %s", version)
+        logger.info("DB: applying migration %s", version)
         with conn.transaction():
             conn.execute(path.read_text(encoding="utf-8"))
             conn.execute("INSERT INTO schema_migrations (version) VALUES (%s)", (version,))
@@ -64,11 +64,11 @@ def run_migrations(conn):
 
 
 # ---------------------------------------------------------------------------
-# Normalización
+# Normalization
 # ---------------------------------------------------------------------------
 
 def normalize_name(value):
-    """Minúsculas, Unicode NFKC y sin espacios/símbolos (conserva letras coreanas)."""
+    """Lowercase, Unicode NFKC, without spaces/symbols (keeps Korean letters)."""
     if value is None or (isinstance(value, float) and pd.isna(value)):
         return ""
     text = unicodedata.normalize("NFKC", str(value)).lower()
@@ -76,18 +76,18 @@ def normalize_name(value):
 
 
 def _clean(value):
-    """Convierte NaN/'N/D'/'' en None para guardarlos como NULL."""
+    """Converts NaN/'N/A'/'' (and the legacy 'N/D') to None so they are stored as NULL."""
     if value is None:
         return None
     if isinstance(value, float) and pd.isna(value):
         return None
-    if isinstance(value, str) and value.strip() in ("", "N/D", "nan"):
+    if isinstance(value, str) and value.strip() in ("", "N/A", "N/D", "nan"):
         return None
     return value
 
 
 def _to_bool(value):
-    """true/false/'unknown' del LLM -> True/False/None."""
+    """LLM true/false/'unknown' -> True/False/None."""
     if isinstance(value, bool):
         return value
     if isinstance(value, str):
@@ -118,7 +118,7 @@ def _choice(value, allowed):
 
 
 # ---------------------------------------------------------------------------
-# Escritura
+# Writes
 # ---------------------------------------------------------------------------
 
 def upsert_company(conn, name):
@@ -137,9 +137,9 @@ def upsert_company(conn, name):
 
 def record_collected_offers(conn, df, seen_on):
     """
-    Registra todas las ofertas recogidas hoy: crea las nuevas (first_seen = hoy),
-    actualiza last_seen de las ya conocidas y guarda el avistamiento del día.
-    `df` debe tener offer_id, company, title, location, description, date_posted, source, link.
+    Records every offer collected today: creates new ones (first_seen = today),
+    updates last_seen of known ones and stores today's sighting.
+    `df` must have offer_id, company, title, location, description, date_posted, source, link.
     """
     with conn.transaction():
         for row in df.to_dict(orient="records"):
@@ -170,7 +170,7 @@ def record_collected_offers(conn, df, seen_on):
 
 
 def get_unevaluated_ids(conn, offer_ids):
-    """De la lista dada, devuelve las ofertas que todavía no se han evaluado con el LLM."""
+    """From the given list, returns the offers not yet evaluated by the LLM."""
     offer_ids = list(offer_ids)
     if not offer_ids:
         return set()
@@ -182,7 +182,7 @@ def get_unevaluated_ids(conn, offer_ids):
 
 
 def save_evaluation(conn, offer_id, result, match_score):
-    """Guarda el resultado del LLM y el score de una oferta, con sus skills (en una transacción)."""
+    """Saves an offer's LLM result and score, with its skills (in one transaction)."""
     with conn.transaction():
         conn.execute(
             """
@@ -259,7 +259,7 @@ def mark_notified(conn, offer_ids):
 
 
 # ---------------------------------------------------------------------------
-# Lectura
+# Reads
 # ---------------------------------------------------------------------------
 
 def query_df(conn, sql, params=None):
@@ -270,10 +270,10 @@ def query_df(conn, sql, params=None):
 
 def fetch_notification_candidates(conn, evaluated_ids, threshold):
     """
-    Ofertas aún no notificadas que van al resumen diario:
-    - las evaluadas en esta ejecución (evaluated_ids), y
-    - las que superan el umbral pero no se llegaron a enviar (p. ej. Telegram falló otro día).
-    Ordenadas por match_score.
+    Not-yet-notified offers for the daily summary:
+    - those evaluated in this run (evaluated_ids), and
+    - those above the threshold that were never sent (e.g. Telegram failed on another day).
+    Sorted by match_score.
     """
     return query_df(
         conn,

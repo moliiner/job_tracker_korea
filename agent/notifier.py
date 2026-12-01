@@ -14,8 +14,8 @@ CHUNK_SAFE_LEN = 3900
 
 def _split_message(text, limit=CHUNK_SAFE_LEN):
     """
-    Parte un mensaje en trozos <= limit respetando saltos de línea.
-    Telegram rechaza mensajes de más de 4096 caracteres con HTTP 400.
+    Splits a message into chunks <= limit, respecting line breaks.
+    Telegram rejects messages longer than 4096 characters with HTTP 400.
     """
     if len(text) <= limit:
         return [text]
@@ -39,23 +39,23 @@ def _split_message(text, limit=CHUNK_SAFE_LEN):
     return chunks
 
 
-def send_message_telegram(mensaje):
+def send_message_telegram(message):
     """
-    Envía un mensaje a Telegram, partiéndolo en chunks si supera el límite.
-    Si un chunk falla al parsear Markdown, se reintenta como texto plano.
-    Devuelve True solo si TODOS los chunks se enviaron correctamente.
+    Sends a message to Telegram, splitting it into chunks if it exceeds the limit.
+    If a chunk fails to parse as Markdown, it is retried as plain text.
+    Returns True only if ALL chunks were sent successfully.
     """
     token = os.getenv("TELEGRAM_TOKEN")
     chat_id = os.getenv("TELEGRAM_CHAT_ID")
 
     if not token or not chat_id:
-        logger.error("Telegram: faltan TELEGRAM_TOKEN o TELEGRAM_CHAT_ID. No se envía nada.")
+        logger.error("Telegram: TELEGRAM_TOKEN or TELEGRAM_CHAT_ID is missing. Nothing is sent.")
         return False
 
     url = f"https://api.telegram.org/bot{token}/sendMessage"
-    chunks = _split_message(mensaje)
+    chunks = _split_message(message)
 
-    logger.info("Telegram: enviando mensaje en %d chunk(s) (%d caracteres).", len(chunks), len(mensaje))
+    logger.info("Telegram: sending message in %d chunk(s) (%d characters).", len(chunks), len(message))
 
     all_ok = True
     for i, chunk in enumerate(chunks, start=1):
@@ -63,11 +63,11 @@ def send_message_telegram(mensaje):
         try:
             response = requests.post(url, data=payload, timeout=30)
             if response.status_code == 200:
-                logger.info("Telegram: chunk %d/%d enviado.", i, len(chunks))
+                logger.info("Telegram: chunk %d/%d sent.", i, len(chunks))
                 continue
-            # Fallo típico: entidades Markdown sin escapar -> reintento como texto plano
+            # Typical failure: unescaped Markdown entities -> retry as plain text
             logger.warning(
-                "Telegram: chunk %d/%d falló con HTTP %d (%s). Reintentando sin Markdown.",
+                "Telegram: chunk %d/%d failed with HTTP %d (%s). Retrying without Markdown.",
                 i, len(chunks), response.status_code, response.text[:200],
             )
             retry = requests.post(
@@ -77,13 +77,13 @@ def send_message_telegram(mensaje):
             )
             ok = retry.status_code == 200
             if ok:
-                logger.info("Telegram: chunk %d/%d enviado (sin Markdown).", i, len(chunks))
+                logger.info("Telegram: chunk %d/%d sent (without Markdown).", i, len(chunks))
             else:
-                logger.error("Telegram: chunk %d/%d definitivamente fallido (HTTP %d): %s",
+                logger.error("Telegram: chunk %d/%d failed permanently (HTTP %d): %s",
                              i, len(chunks), retry.status_code, retry.text[:200])
             all_ok = all_ok and ok
         except requests.RequestException as exc:
-            logger.error("Telegram: excepción de red en chunk %d/%d: %s", i, len(chunks), exc)
+            logger.error("Telegram: network exception on chunk %d/%d: %s", i, len(chunks), exc)
             all_ok = False
 
     return all_ok

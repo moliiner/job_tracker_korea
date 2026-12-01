@@ -15,9 +15,9 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "db"))
 from jooble_connector import collect_offers as collect_jooble_offers
 from careerjet_connector import collect_new_offers as collect_careerjet_offers
 
-# Fuentes de ofertas: (nombre, función de recolección, activa).
-# Careerjet desactivada: su API legacy está cerrada y la v4 exige IP fija declarada
-# (incompatible con GitHub Actions) y sus condiciones no encajan con este uso.
+# Job sources: (name, collect function, enabled).
+# Careerjet is disabled: its legacy API is closed and v4 requires a declared fixed IP
+# (not possible on GitHub Actions), and its terms do not fit this use case.
 SOURCES = [
     ("Jooble", collect_jooble_offers, True),
     ("Careerjet", collect_careerjet_offers, False),
@@ -78,13 +78,13 @@ def export_web_json(df_today_sorted, top_offers):
 
     def offer_to_dict(row):
         return {
-            "company": row.get("company", "N/D"),
-            "title": row.get("title", "N/D"),
-            "link": row.get("link", "N/D"),
-            "source": row.get("source", "N/D"),
+            "company": row.get("company", "N/A"),
+            "title": row.get("title", "N/A"),
+            "link": row.get("link", "N/A"),
+            "source": row.get("source", "N/A"),
             "match_score": int(row.get("match_score", 0)),
-            "visa_likelihood": row.get("visa_sponsorship_likelihood", "N/D"),
-            "role_category": row.get("role_category", "N/D"),
+            "visa_likelihood": row.get("visa_sponsorship_likelihood", "N/A"),
+            "role_category": row.get("role_category", "N/A"),
             "reasoning": row.get("reasoning", ""),
         }
 
@@ -172,8 +172,8 @@ def load_profile():
 
 def make_offer_id(company, title):
     """
-    Identificador estable de una oferta basado en empresa + título normalizados.
-    No depende del link, que cambia entre búsquedas y entre fuentes.
+    Stable offer identifier based on the normalized company + title.
+    It does not depend on the link, which changes between searches and sources.
     """
     key = f"{db.normalize_name(company)}|{db.normalize_name(title)}"
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
@@ -181,9 +181,9 @@ def make_offer_id(company, title):
 
 def unify_offers(source_dfs):
     """
-    Normaliza las fuentes a un esquema común (con `source` y `offer_id`) y las une
-    en un único DataFrame, sin duplicados por offer_id (la misma oferta llega
-    una vez por keyword y/o por fuente).
+    Normalizes the sources to a common schema (with `source` and `offer_id`) and merges
+    them into a single DataFrame without offer_id duplicates (the same offer arrives
+    once per keyword and/or per source).
     """
     frames = [df.reindex(columns=COMMON_COLUMNS) for df in source_dfs if df is not None and not df.empty]
     if not frames:
@@ -195,24 +195,24 @@ def unify_offers(source_dfs):
 
 
 def _safe_collect(source_name, collect_fn):
-    """Ejecuta un conector; si falla, lo registra y sigue con las demás fuentes."""
+    """Runs a connector; if it fails, logs the error and continues with the other sources."""
     try:
         return collect_fn(KEYWORDS)
     except Exception:
-        logger.exception("%s: fallo al recolectar ofertas. Se continúa sin esta fuente.", source_name)
+        logger.exception("%s: failed to collect offers. Continuing without this source.", source_name)
         return pd.DataFrame()
 
 
 def log_counts_per_source(df, stage):
     if df.empty or "source" not in df.columns:
-        logger.info("[%s] 0 ofertas.", stage)
+        logger.info("[%s] 0 offers.", stage)
         return
     counts = ", ".join(f"{src}: {n}" for src, n in df["source"].value_counts().items())
-    logger.info("[%s] %d ofertas (%s)", stage, len(df), counts)
+    logger.info("[%s] %d offers (%s)", stage, len(df), counts)
 
 
 def evaluate_new_offers(conn, df_to_evaluate):
-    """Evalúa con el LLM, calcula el score y guarda cada oferta en la BD. Devuelve los offer_id evaluados."""
+    """Evaluates offers with the LLM, computes the score and saves each one to the DB. Returns the evaluated offer_ids."""
     profile = load_profile()
     evaluated_ids = []
 
@@ -220,21 +220,21 @@ def evaluate_new_offers(conn, df_to_evaluate):
         try:
             result = evaluate_offer(row, profile)
         except anthropic.AuthenticationError:
-            logger.error("LLM: ANTHROPIC_API_KEY inválida. Se detiene la evaluación (las ofertas quedan pendientes).")
+            logger.error("LLM: invalid ANTHROPIC_API_KEY. Stopping evaluation (offers stay pending).")
             break
         except Exception:
-            logger.exception("LLM: fallo evaluando '%s'. Se reintentará otro día.", row.get("title"))
+            logger.exception("LLM: failed to evaluate '%s'. It will be retried another day.", row.get("title"))
             continue
         if result.get("_parse_error"):
             continue
 
         match_score = compute_match_score({**row, **result})
-        db.save_evaluation(conn, row["offer_id"], result, match_score)  # commit por oferta
+        db.save_evaluation(conn, row["offer_id"], result, match_score)  # committed per offer
         evaluated_ids.append(row["offer_id"])
         logger.info(
             "[%d/%d] [%s] %s — %s — %s%%",
-            i, len(df_to_evaluate), row.get("source", "N/D"),
-            row.get("company", "N/D"), row.get("title", "N/D"), match_score,
+            i, len(df_to_evaluate), row.get("source", "N/A"),
+            row.get("company", "N/A"), row.get("title", "N/A"), match_score,
         )
 
     return evaluated_ids
@@ -248,26 +248,26 @@ def run_pipeline(conn):
 
     applied = db.run_migrations(conn)
     if applied:
-        logger.info("DB: migraciones aplicadas: %s", ", ".join(applied))
+        logger.info("DB: migrations applied: %s", ", ".join(applied))
 
-    # --- 1. Recolección: todas las ofertas que devuelven hoy las fuentes activas ---
+    # --- 1. Collection: every offer returned today by the active sources ---
     df = unify_offers([_safe_collect(name, fn) for name, fn in ACTIVE_SOURCES])
-    log_counts_per_source(df, "Recolectadas hoy (únicas)")
+    log_counts_per_source(df, "Collected today (unique)")
 
-    # --- 2. Registro en BD: nuevas ofertas, last_seen y avistamiento del día (sin LLM) ---
+    # --- 2. Record in the DB: new offers, last_seen and today's sighting (no LLM) ---
     if not df.empty:
         db.record_collected_offers(conn, df, today)
 
-    # --- 3. Selección para el LLM: no evaluadas aún y que pasan el filtro rápido ---
+    # --- 3. Pick offers for the LLM: not evaluated yet and passing the quick filter ---
     unevaluated = db.get_unevaluated_ids(conn, df["offer_id"]) if not df.empty else set()
     df_to_evaluate = df[df["offer_id"].isin(unevaluated)]
     df_to_evaluate = df_to_evaluate[df_to_evaluate.apply(quick_filter, axis=1)] if not df_to_evaluate.empty else df_to_evaluate
-    log_counts_per_source(df_to_evaluate, "Nuevas a evaluar")
+    log_counts_per_source(df_to_evaluate, "New to evaluate")
 
-    # --- 4. Evaluación (cada oferta se guarda al momento) ---
+    # --- 4. Evaluation (each offer is saved right away) ---
     evaluated_ids = evaluate_new_offers(conn, df_to_evaluate) if not df_to_evaluate.empty else []
 
-    # --- 5. Salidas: candidatas a notificar, leídas de la BD ---
+    # --- 5. Outputs: notification candidates, read from the DB ---
     candidates = db.fetch_notification_candidates(conn, evaluated_ids, MATCH_THRESHOLD)
     df_today_sorted = candidates[candidates["evaluated_now"]] if not candidates.empty else candidates
     top_offers = candidates[candidates["match_score"] >= MATCH_THRESHOLD] if not candidates.empty else candidates
@@ -281,7 +281,7 @@ def run_pipeline(conn):
 
 
 def _source_counts(df):
-    """Resumen 'Fuente: N' a partir de la columna source (vacío si no aplica)."""
+    """'Source: N' summary built from the source column (zero counts if not applicable)."""
     has_counts = df is not None and not df.empty and "source" in df.columns
     counts = df["source"].value_counts() if has_counts else {}
     return " | ".join(f"{name}: {int(counts.get(name, 0))}" for name, _ in ACTIVE_SOURCES)
@@ -289,8 +289,8 @@ def _source_counts(df):
 
 def construct_message(df_today_sorted, top_offers):
     """
-    Construye el mensaje de Telegram con ofertas aún no notificadas.
-    Devuelve (mensaje, offer_ids_incluidos) para marcarlas como notificadas tras el envío.
+    Builds the Telegram message with offers that have not been notified yet.
+    Returns (message, included_offer_ids) so they can be marked as notified after sending.
     """
     header = [
         f"*Daily summary — {date.today()}*",
@@ -299,30 +299,30 @@ def construct_message(df_today_sorted, top_offers):
         "",
     ]
 
-    # Caso 1: hay ofertas que superan el umbral
+    # Case 1: some offers reach the threshold
     if not top_offers.empty:
         lines = header
         sent = top_offers.head(10)
         for _, row in sent.iterrows():
             lines.append(
-                f"🟢 *{row.get('company','N/D')}* — {row.get('title','N/D')} [{row.get('source','N/D')}]\n"
-                f"{row.get('link','N/D')}\n"
-                f"Match: {row.get('match_score','N/D')}% | Visa: {row.get('visa_sponsorship_likelihood','N/D')}%\n"
+                f"🟢 *{row.get('company','N/A')}* — {row.get('title','N/A')} [{row.get('source','N/A')}]\n"
+                f"{row.get('link','N/A')}\n"
+                f"Match: {row.get('match_score','N/A')}% | Visa: {row.get('visa_sponsorship_likelihood','N/A')}%\n"
                 f"_{row.get('reasoning','')}_\n"
             )
         return "\n".join(lines), list(sent["offer_id"])
 
-    # Caso 2: hubo ofertas nuevas hoy, pero ninguna superó el umbral
+    # Case 2: there were new offers today, but none reached the threshold
     if not df_today_sorted.empty:
         lines = header + ["No offers reached the match threshold today. Showing today's top 5 anyway:", ""]
         sent = df_today_sorted.head(5)
         for _, row in sent.iterrows():
             lines.append(
-                f"🟠 [{row.get('source','N/D')}] *{row.get('company','N/D')}* — {row.get('title','N/D')} — {row.get('link','N/D')} — Match: {row.get('match_score','N/D')}%"
+                f"🟠 [{row.get('source','N/A')}] *{row.get('company','N/A')}* — {row.get('title','N/A')} — {row.get('link','N/A')} — Match: {row.get('match_score','N/A')}%"
             )
         return "\n".join(lines), list(sent["offer_id"])
 
-    # Caso 3: no hay ofertas nuevas sin notificar. Aviso corto (no se repiten ofertas antiguas).
+    # Case 3: no new un-notified offers. Short notice (old offers are not repeated).
     return f"*Daily summary — {date.today()}*\nNo new offers today.", []
 
 
@@ -343,6 +343,6 @@ if __name__ == "__main__":
         sent_ok = send_message_telegram(message)
         if sent_ok:
             logger.info("Telegram notification sent successfully.")
-            logger.info("Marcadas %d ofertas como notificadas.", db.mark_notified(conn, notified_ids))
+            logger.info("Marked %d offers as notified.", db.mark_notified(conn, notified_ids))
         else:
             logger.error("Telegram notification FAILED (check notifier logs).")

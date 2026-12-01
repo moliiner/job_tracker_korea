@@ -302,7 +302,7 @@ streamlit run dashboard/app.py
 
 * Jooble lacks strict country filtering → handled in code
 * LLM outputs are probabilistic → scoring is deterministic
-* Some fields may show `"N/D"` if unavailable
+* Some fields may show `"N/A"` if unavailable
 
 ---
 

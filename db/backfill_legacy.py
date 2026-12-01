@@ -1,14 +1,14 @@
 """
-Importación única del histórico anterior a PostgreSQL.
+One-off import of the pre-database history into PostgreSQL.
 
-Recorre todas las versiones de docs/data/offers.json en el historial de git
-(una por ejecución diaria desde agosto de 2026) y carga:
-- job_offers: cada oferta única, con evaluation_version = 1 (sin skills extraídas)
-  y notified_at relleno (ya se enviaron en su día, no deben reenviarse).
-- offer_sightings: cada día en que la oferta apareció publicada.
+Walks every version of docs/data/offers.json in the git history
+(one per daily run since August 2026) and loads:
+- job_offers: each unique offer, with evaluation_version = 1 (no extracted skills)
+  and notified_at filled in (they were already sent, so they must not be resent).
+- offer_sightings: each day the offer was published.
 
-Es idempotente: se puede ejecutar varias veces sin duplicar datos.
-Uso (desde la raíz del repo):  python db/backfill_legacy.py
+It is idempotent: it can be run several times without duplicating data.
+Usage (from the repo root):  python db/backfill_legacy.py
 """
 import json
 import logging
@@ -28,7 +28,7 @@ OFFERS_JSON = "docs/data/offers.json"
 
 
 def iter_history():
-    """Devuelve (fecha, oferta) para cada oferta de cada versión histórica del JSON."""
+    """Yields (date, offer) for every offer in every historical version of the JSON."""
     commits = subprocess.check_output(
         ["git", "log", "--reverse", "--format=%h", "--", OFFERS_JSON], text=True
     ).split()
@@ -45,8 +45,8 @@ def iter_history():
 
 def legacy_visa_percent(value):
     """
-    En el histórico la probabilidad de visado aparece en tres escalas según la versión
-    del prompt: fracción 0-1 (0.6), escala 0-10 (7.0) y porcentaje (65). Se lleva a 0-100.
+    In the history the visa likelihood appears in three scales depending on the prompt
+    version: 0-1 fraction (0.6), 0-10 scale (7.0) and percentage (65). Converted to 0-100.
     """
     try:
         v = float(value)
@@ -60,7 +60,7 @@ def legacy_visa_percent(value):
 
 
 def main():
-    from daily_pipeline import make_offer_id  # mismo offer_id que el pipeline
+    from daily_pipeline import make_offer_id  # same offer_id as the pipeline
 
     offers, sightings = {}, set()
     for day, o in iter_history():
@@ -70,7 +70,7 @@ def main():
         entry["last"] = max(entry["last"], day)
         sightings.add((oid, day, o.get("source") or "unknown", o.get("link")))
 
-    logger.info("Histórico: %d ofertas únicas, %d avistamientos.", len(offers), len(sightings))
+    logger.info("History: %d unique offers, %d sightings.", len(offers), len(sightings))
 
     with db.get_connection() as conn:
         db.run_migrations(conn)
@@ -107,7 +107,7 @@ def main():
                     """,
                     (oid, day, source, link),
                 )
-    logger.info("Importación completada.")
+    logger.info("Import completed.")
 
 
 if __name__ == "__main__":

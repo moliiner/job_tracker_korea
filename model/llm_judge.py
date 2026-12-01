@@ -1,5 +1,3 @@
-# 🔴 REEMPLAZA COMPLETAMENTE TU llm_judge.py POR ESTO
-
 import anthropic
 import json
 import os
@@ -81,16 +79,16 @@ def evaluate_offer(row, cv):
 
     prompt = PROMPT_TEMPLATE.format(
         cv=cv,
-        company=row.get("company", "N/D"),
-        title=row.get("title", "N/D"),
-        location=row.get("location", "N/D"),
-        description=row.get("description", "N/D"),
-        remote=row.get("remote", "N/D")
+        company=row.get("company", "N/A"),
+        title=row.get("title", "N/A"),
+        location=row.get("location", "N/A"),
+        description=row.get("description", "N/A"),
+        remote=row.get("remote", "N/A")
     )
 
     message = client.messages.create(
         model="claude-haiku-4-5-20251001",
-        max_tokens=800,  # margen para skills_required (hasta 20 skills) y el resto de campos
+        max_tokens=800,  # room for skills_required (up to 20 skills) and the other fields
         messages=[{"role": "user", "content": prompt}]
     )
 
@@ -100,7 +98,7 @@ def evaluate_offer(row, cv):
         cleaned = extract_json(raw_text)
         result = json.loads(cleaned)
     except json.JSONDecodeError:
-        print(f"⚠️  WARNING: could not parse LLM response for '{row.get('title', 'N/D')}'. Raw response was:")
+        print(f"⚠️  WARNING: could not parse LLM response for '{row.get('title', 'N/A')}'. Raw response was:")
         print(raw_text)
         print("-" * 60)
         result = {
@@ -113,7 +111,7 @@ def evaluate_offer(row, cv):
             "languages_required": [],
             "match_score": 0,
             "reasoning": "Parse error",
-            "_parse_error": True,  # el pipeline no la guarda como evaluada, se reintenta otro día
+            "_parse_error": True,  # the pipeline does not save it as evaluated; retried another day
         }
 
     return result

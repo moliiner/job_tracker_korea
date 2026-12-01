@@ -1,10 +1,10 @@
 """
-Normalización de skills: unifica los nombres que devuelve el LLM
-("ReactJS", "react.js" -> "React") para que el ranking de skills sea fiable.
+Skill normalization: unifies the names returned by the LLM
+("ReactJS", "react.js" -> "React") so the skill ranking is reliable.
 """
 import re
 
-# alias (minúsculas, espacios colapsados) -> nombre canónico
+# alias (lowercase, collapsed spaces) -> canonical name
 SKILL_ALIASES = {
     "react.js": "React", "reactjs": "React", "react js": "React",
     "node": "Node.js", "nodejs": "Node.js", "node js": "Node.js",
@@ -54,8 +54,8 @@ SKILL_ALIASES = {
     "crystal reports": "Crystal Reports", "aws cognito": "AWS Cognito", "cognito": "AWS Cognito",
 }
 
-# Skills del CV (nombres canónicos). Se usa para skills.in_my_cv al crear cada skill;
-# después se puede ajustar a mano con SQL (UPDATE skills SET in_my_cv = ...).
+# CV skills (canonical names). Used to set skills.in_my_cv when each skill is created;
+# it can be adjusted later by hand with SQL (UPDATE skills SET in_my_cv = ...).
 CV_SKILLS = {
     "VB.NET", "Python", "Java", "JavaScript", "SQL", "T-SQL", ".NET", "ASP.NET", "ASP.NET MVC",
     "React", "REST API", "Microservices", "pandas", "scikit-learn", "statsmodels", "Streamlit",
@@ -68,8 +68,8 @@ _CV_SKILLS_LOWER = {s.lower() for s in CV_SKILLS}
 
 def canonical_skill(raw_name):
     """
-    Devuelve (nombre_canónico, clave_normalizada) o None si el valor no es usable.
-    La clave normalizada (minúsculas) es la que garantiza unicidad en la tabla skills.
+    Returns (canonical_name, normalized_key) or None if the value is not usable.
+    The normalized (lowercase) key is what guarantees uniqueness in the skills table.
     """
     if raw_name is None:
         return None

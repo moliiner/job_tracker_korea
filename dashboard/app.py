@@ -20,12 +20,12 @@ def load(sql):
 df = load("SELECT * FROM v_offers")
 evaluated = df[df["evaluated_at"].notna()]
 
-# --- KPIs superiores, siempre visibles ---
+# --- Top KPIs, always visible ---
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Tracked offers", len(df))
 col2.metric("Avg. visa likelihood", f"{evaluated['visa_sponsorship_likelihood'].mean():.0f}%")
 col3.metric("Unique companies", df["company"].nunique())
-col4.metric("Last update", pd.to_datetime(df["last_seen"]).max().strftime("%d/%m/%Y") if not df.empty else "N/D")
+col4.metric("Last update", pd.to_datetime(df["last_seen"]).max().strftime("%d/%m/%Y") if not df.empty else "N/A")
 
 tab1, tab2, tab3, tab4 = st.tabs(["Skills", "Trends", "Companies & languages", "Filterable table"])
 

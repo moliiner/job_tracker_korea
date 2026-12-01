@@ -38,11 +38,11 @@ def fetch_careerjet_offers(keywords, location="Seoul"):
         response.raise_for_status()
         raise
 
-    # Careerjet devuelve los errores como {"type": "ERROR", "error": "..."}, a veces con HTTP 200.
-    # Antes se ignoraban y parecía que simplemente no había ofertas.
+    # Careerjet returns errors as {"type": "ERROR", "error": "..."}, sometimes with HTTP 200.
+    # They used to be ignored, so it looked as if there were simply no offers.
     if data.get("type") != "JOBS":
         logger.error(
-            "Careerjet: respuesta no válida para '%s' (HTTP %d, type=%s): %s",
+            "Careerjet: invalid response for '%s' (HTTP %d, type=%s): %s",
             keywords, response.status_code, data.get("type"), data.get("error") or data.get("message"),
         )
         return []
@@ -53,13 +53,13 @@ def offers_to_dataframe(offers):
     today_str = datetime.today().strftime("%Y-%m-%d")
     for o in offers:
         rows.append({
-            "company": o.get("company", "N/D"),
-            "title": o.get("title", "N/D"),
-            "location": o.get("locations", "N/D"),
-            "description": o.get("description", "N/D"),
-            "link": o.get("url", "N/D"),
+            "company": o.get("company", "N/A"),
+            "title": o.get("title", "N/A"),
+            "location": o.get("locations", "N/A"),
+            "description": o.get("description", "N/A"),
+            "link": o.get("url", "N/A"),
             "source": "Careerjet",
-            "date_posted": o.get("date", "N/D"),
+            "date_posted": o.get("date", "N/A"),
             "date_tracked": today_str
         })
     return pd.DataFrame(rows)
@@ -71,13 +71,13 @@ def is_korean_job(row):
         str(row.get("description", ""))
     ]).lower()
 
-    palabras_clave = ["korea", "seoul", "pangyo", "gangnam", "incheon", "busan"]
+    korea_keywords = ["korea", "seoul", "pangyo", "gangnam", "incheon", "busan"]
 
-    return any(p in text for p in palabras_clave)
+    return any(p in text for p in korea_keywords)
 
 
 def load_history_json():
-    """Carga el histórico de Careerjet desde su JSON en /docs. Tolerante a fichero corrupto."""
+    """Loads the Careerjet history from its JSON in /docs. Tolerates a corrupt file."""
     if not os.path.exists(CAREERJET_JSON_PATH):
         return pd.DataFrame()
     try:
@@ -86,7 +86,7 @@ def load_history_json():
         records = data.get("offers", []) if isinstance(data, dict) else data
         return pd.DataFrame(records)
     except (json.JSONDecodeError, OSError) as exc:
-        logger.warning("Careerjet: histórico JSON ilegible (%s). Se empieza de cero.", exc)
+        logger.warning("Careerjet: unreadable JSON history (%s). Starting from scratch.", exc)
         return pd.DataFrame()
 
 
@@ -103,18 +103,18 @@ def save_history_json(df_combined):
 
 def collect_new_offers(keywords_list):
     """
-    Scrapea Careerjet, persiste el histórico en JSON dentro de /docs
-    (docs/data/careerjet_offers.json) y devuelve SOLO las ofertas nuevas de hoy.
+    Queries Careerjet, persists the history as JSON under /docs
+    (docs/data/careerjet_offers.json) and returns ONLY today's new offers.
     """
     all_dfs = [offers_to_dataframe(fetch_careerjet_offers(kw)) for kw in keywords_list]
     df_new = pd.concat(all_dfs, ignore_index=True) if all_dfs else pd.DataFrame()
 
     if df_new.empty:
-        logger.warning("Careerjet: 0 ofertas recibidas de la API.")
+        logger.warning("Careerjet: 0 offers received from the API.")
         return pd.DataFrame()
 
     df_new = df_new[df_new.apply(is_korean_job, axis=1)]
-    logger.info("Careerjet: %d ofertas tras filtro de localización.", len(df_new))
+    logger.info("Careerjet: %d offers after the location filter.", len(df_new))
 
     df_existing = load_history_json()
     existing_links = set(df_existing.get("link", pd.Series(dtype=str)).dropna())
@@ -126,7 +126,7 @@ def collect_new_offers(keywords_list):
     save_history_json(df_combined)
 
     logger.info(
-        "Careerjet: %d nuevas de hoy | histórico JSON (/docs): %d ofertas.",
+        "Careerjet: %d new today | JSON history (/docs): %d offers.",
         len(df_only_new), len(df_combined),
     )
     return df_only_new

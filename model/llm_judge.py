@@ -35,7 +35,11 @@ Respond with ONLY a raw JSON object. Do NOT use markdown code fences (no ```json
 
 {{
   "role_category": "backend" | "fullstack" | "data_engineer" | "erp_integration" | "ai_engineer" | "data_analyst" | "data_scientist" | "other",
+  "skills_required": [],
   "technologies_found": [],
+  "seniority": "intern" | "junior" | "mid" | "senior" | "lead" | "unknown",
+  "english_ok": true | false | "unknown",
+  "korean_level_required": "none" | "basic" | "conversational" | "business" | "native" | "unknown",
   "visa_sponsorship_likelihood": 0,
   "foreigner_friendly_signal": false,
   "salary_meets_minimum": "unknown",
@@ -44,6 +48,14 @@ Respond with ONLY a raw JSON object. Do NOT use markdown code fences (no ```json
   "match_score": 0,
   "reasoning": ""
 }}
+
+For "skills_required": list EVERY technical skill, language, framework, database, cloud service or tool the offer asks for or mentions, regardless of the candidate's CV (max 20). Use short, common canonical names (e.g. "Python", "Java", "React", "Node.js", "SQL", "PostgreSQL", "AWS", "Kubernetes", "Docker", "Machine Learning", "LLM"). Do not include soft skills or spoken languages. Empty list if none are mentioned.
+
+For "seniority": infer from the title and required years of experience (intern/new grad = "intern", 0-2 years = "junior", 3-5 = "mid", 6+ = "senior", team/tech lead or manager = "lead"); "unknown" if there is no signal.
+
+For "english_ok": true if the offer is written in English for a Korea-based role, says English is the working language, or says Korean is not required; false if it requires business-level or native Korean; "unknown" otherwise.
+
+For "korean_level_required": the Korean proficiency the offer requires ("none" if it explicitly says Korean is not needed; "unknown" if it is not stated).
 
 For "role_category": "backend" = server-side / API / software engineer roles; "fullstack" = backend + frontend (e.g. React); "data_engineer" = ETL, data pipelines, integrations, database engineering; "erp_integration" = ERP / WMS / business systems development; "ai_engineer" = ML / LLM / AI application engineering; "data_analyst" and "data_scientist" = analytics / modeling roles; "other" = anything else (sales, hardware, non-technical, unrelated engineering).
 
@@ -78,7 +90,7 @@ def evaluate_offer(row, cv):
 
     message = client.messages.create(
         model="claude-haiku-4-5-20251001",
-        max_tokens=350,  # un poco más de margen por los campos nuevos
+        max_tokens=800,  # margen para skills_required (hasta 20 skills) y el resto de campos
         messages=[{"role": "user", "content": prompt}]
     )
 
@@ -100,7 +112,8 @@ def evaluate_offer(row, cv):
             "education_match": "unknown",
             "languages_required": [],
             "match_score": 0,
-            "reasoning": "Parse error"
+            "reasoning": "Parse error",
+            "_parse_error": True,  # el pipeline no la guarda como evaluada, se reintenta otro día
         }
 
     return result

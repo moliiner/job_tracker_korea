@@ -43,9 +43,13 @@ project/
 │   ├── daily_pipeline.py        # Main orchestration pipeline
 │   └── notifier.py              # Telegram notifications
 
+├── db/
+│   ├── migrations/              # Versioned SQL schema (001_init.sql, ...)
+│   ├── database.py              # PostgreSQL access layer + migration runner
+│   ├── skills.py                # Skill name normalization ("ReactJS" -> "React")
+│   └── backfill_legacy.py       # One-off import of the pre-database history
+
 ├── data/
-│   ├── raw/                    # Raw collected offers
-│   ├── processed/              # Evaluated + scored offers
 │   └── profile/                # Candidate CV
 
 ├── archived/                   # Previous ML-based version
@@ -69,6 +73,35 @@ project/
 
 ---
 
+## 🗄 Database (PostgreSQL)
+
+All offers are stored in **PostgreSQL** (hosted on Neon), queryable with SQL and ready for BI tools (Tableau / Power BI).
+The schema is versioned in `db/migrations/` and applied automatically at the start of each run.
+
+| Table / view        | Content |
+| ------------------- | ------- |
+| `companies`         | One row per hiring company (deduplicated by normalized name) |
+| `job_offers`        | One row per unique offer (`offer_id` = hash of company + title): role, seniority, English/Korean requirements, visa likelihood, match score, `first_seen` / `last_seen`, `notified_at` |
+| `offer_sightings`   | Every day an offer was returned by a source (demand over time, offer lifetime) |
+| `skills`, `offer_skills` | Canonical skill catalog and the skills each offer asks for (`in_my_cv` flag) |
+| `v_offers`          | Flat offer view (company, latest link, skills array) |
+| `v_skill_ranking`   | Most requested skills |
+| `v_monthly_demand`  | New and active offers per month and role |
+| `v_top_companies`   | Companies with most offers |
+| `v_language_visa`   | % of offers open to English / low Korean / likely visa sponsorship |
+
+Example query:
+
+```sql
+SELECT skill, offers, pct_of_offers, in_my_cv
+FROM v_skill_ranking
+LIMIT 10;
+```
+
+Data caveats: Jooble only returns a short description snippet (skill extraction is partial), and the sample depends on the search keywords — it measures *dev/data offers in Seoul returned by the tracked searches*, not the whole market. History before December 2026 was imported from the published daily snapshots (`evaluation_version = 1`, no skills).
+
+---
+
 ## ⚖️ Legal Approach
 
 All job data is sourced **exclusively via official APIs**.
@@ -89,7 +122,7 @@ This ensures:
 
 * Queries APIs (Jooble currently; Careerjet disabled)
 * Filters Korea-based roles
-* Stores data in `state/jooble_offers.csv`
+* Records every offer and a daily sighting in PostgreSQL (no LLM cost)
 
 ### 2. Track Fresh Data
 
@@ -98,15 +131,16 @@ This ensures:
 
 ### 3. Filter Offers
 
-* Keeps Data / AI roles only
-* Skips already processed offers
+* Keeps dev / data / AI roles only (quick keyword filter)
+* Skips offers already evaluated (checked in the database)
 
 ### 4. LLM Evaluation
 
 Extracts structured signals:
 
 * Role category
-* Technologies
+* All required skills + skills matching the CV
+* Seniority, English / Korean requirements
 * Visa sponsorship likelihood
 * Foreigner-friendly signal
 * Education fit
@@ -127,8 +161,8 @@ Match Score =
 
 ### 6. Store Results
 
-* Saved in `state/processed_offers.csv` (persisted between runs; each offer has an `offer_id` and a `notified_at` so it is only sent once)
-* Never re-evaluated twice
+* Saved in PostgreSQL right after each evaluation (`job_offers`, `offer_skills`)
+* Each offer has an `offer_id` and a `notified_at`, so it is evaluated and sent only once
 
 ### 7. Notify
 
@@ -157,21 +191,7 @@ Match Score =
 
 ## 📁 Data Fields
 
-### Raw (`offers.csv`)
-
-* company, title, location, description, link, source, date_tracked
-
-### Processed
-
-* role_category
-* technologies_found
-* visa_sponsorship_likelihood
-* foreigner_friendly_signal
-* salary_meets_minimum
-* education_match
-* languages_required
-* match_score
-* reasoning
+See **🗄 Database (PostgreSQL)** above and `db/migrations/001_init.sql` for the full schema.
 
 ---
 
@@ -203,8 +223,8 @@ Reasoning...
 
 Fallback cases:
 
-* 🟠 No offers met threshold → show top 5
-* ⚪ No new offers → notify explicitly
+* 🟠 No offers met threshold → show today's top 5
+* No new offers → one-line "No new offers today"
 
 ---
 
@@ -233,12 +253,11 @@ pip install -r requirements.txt
 ### 2. Environment variables
 
 ```env
+DATABASE_URL=postgresql://user:password@host/neondb?sslmode=require
 JOOBLE_API_KEY=your_key
-CAREERJET_API_KEY=your_key
 ANTHROPIC_API_KEY=your_key
 TELEGRAM_TOKEN=your_bot_token
 TELEGRAM_CHAT_ID=your_chat_id
-PUBLIC_IP=your_public_ip
 ```
 
 ### 3. Add your CV

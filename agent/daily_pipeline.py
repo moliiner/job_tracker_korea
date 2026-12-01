@@ -1,18 +1,18 @@
+import anthropic
 import ast
 import hashlib
-import re
 import sys
 import os
 import logging
-import unicodedata
 import pandas as pd
 import json
 from datetime import date, datetime
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "scraper"))
 sys.path.append(os.path.join(os.path.dirname(__file__), "..", "model"))
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", "db"))
 
-from jooble_connector import collect_new_offers as collect_jooble_offers
+from jooble_connector import collect_offers as collect_jooble_offers
 from careerjet_connector import collect_new_offers as collect_careerjet_offers
 
 # Fuentes de ofertas: (nombre, función de recolección, activa).
@@ -24,17 +24,13 @@ SOURCES = [
 ]
 ACTIVE_SOURCES = [(name, fn) for name, fn, enabled in SOURCES if enabled]
 
+import database as db
 from llm_judge import evaluate_offer
 from notifier import send_message_telegram
 
 logger = logging.getLogger(__name__)
 
 MATCH_THRESHOLD = 50
-
-# Persistent state: lives in state/ (committed by the GitHub Actions workflow) so that
-# each daily run remembers which offers were already evaluated and notified.
-STATE_DIR = "state"
-PROCESSED_OFFERS_CSV = os.path.join(STATE_DIR, "processed_offers.csv")
 
 COMMON_COLUMNS = [
     "offer_id",
@@ -45,7 +41,6 @@ COMMON_COLUMNS = [
     "link",
     "source",
     "date_posted",
-    "date_tracked",
 ]
 
 KEYWORDS = [
@@ -154,7 +149,7 @@ def compute_match_score(row):
     if "spanish" in languages_lower or "español" in languages_lower:
         score += 5
 
-    return max(0, int(score))
+    return max(0, min(100, int(score)))
 
 
 def quick_filter(row):
@@ -175,93 +170,28 @@ def load_profile():
         return f.read()
 
 
-def _normalize_text(value):
-    """Minúsculas, Unicode NFKC y sin espacios/símbolos (conserva letras coreanas)."""
-    if pd.isna(value):
-        return ""
-    text = unicodedata.normalize("NFKC", str(value)).lower()
-    return re.sub(r"[\W_]+", "", text)
-
-
 def make_offer_id(company, title):
     """
     Identificador estable de una oferta basado en empresa + título normalizados.
-    No depende del link, que cambia entre búsquedas y entre fuentes (Jooble/Careerjet).
+    No depende del link, que cambia entre búsquedas y entre fuentes.
     """
-    key = f"{_normalize_text(company)}|{_normalize_text(title)}"
+    key = f"{db.normalize_name(company)}|{db.normalize_name(title)}"
     return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
-
-
-def add_offer_ids(df):
-    if df.empty:
-        df["offer_id"] = pd.Series(dtype=str)
-        return df
-    df["offer_id"] = [make_offer_id(c, t) for c, t in zip(df["company"], df["title"])]
-    return df
-
-
-def load_processed_history():
-    """
-    Carga el histórico de ofertas ya evaluadas. Garantiza las columnas `offer_id` y
-    `notified_at` ("" = aún no notificada). Filas antiguas sin `notified_at` se marcan
-    como "legacy" para no reenviarlas.
-    """
-    if not (os.path.exists(PROCESSED_OFFERS_CSV) and os.path.getsize(PROCESSED_OFFERS_CSV) > 0):
-        return pd.DataFrame(columns=COMMON_COLUMNS + ["notified_at"])
-
-    df = pd.read_csv(PROCESSED_OFFERS_CSV)
-
-    if "date_tracked" in df.columns:
-        df["date_tracked"] = pd.to_datetime(df["date_tracked"], errors="coerce").dt.date
-
-    if "offer_id" not in df.columns:
-        df["offer_id"] = None
-    missing_id = df["offer_id"].isna()
-    df.loc[missing_id, "offer_id"] = [
-        make_offer_id(c, t) for c, t in zip(df.loc[missing_id, "company"], df.loc[missing_id, "title"])
-    ]
-
-    if "notified_at" not in df.columns:
-        df["notified_at"] = "legacy"
-    df["notified_at"] = df["notified_at"].fillna("").astype(str)
-
-    return df
-
-
-def save_processed_history(df):
-    os.makedirs(STATE_DIR, exist_ok=True)
-    df.to_csv(PROCESSED_OFFERS_CSV, index=False)
-
-
-def mark_offers_notified(offer_ids):
-    """Marca como notificadas (con timestamp) las ofertas enviadas a Telegram."""
-    offer_ids = set(offer_ids)
-    if not offer_ids:
-        return
-    df = load_processed_history()
-    if df.empty:
-        return
-    mask = df["offer_id"].isin(offer_ids) & (df["notified_at"] == "")
-    df.loc[mask, "notified_at"] = datetime.now().isoformat(timespec="seconds")
-    save_processed_history(df)
-    logger.info("Marcadas %d ofertas como notificadas.", int(mask.sum()))
 
 
 def unify_offers(source_dfs):
     """
-    Normaliza ambas fuentes a un esquema común (con campo `source` y `offer_id`) y las une
-    en un único DataFrame en memoria. Estructura única para guardado, web y Telegram.
+    Normaliza las fuentes a un esquema común (con `source` y `offer_id`) y las une
+    en un único DataFrame, sin duplicados por offer_id (la misma oferta llega
+    una vez por keyword y/o por fuente).
     """
-    frames = []
-    for df in source_dfs:
-        if df is None or df.empty:
-            continue
-        frames.append(df.reindex(columns=COMMON_COLUMNS))
-
+    frames = [df.reindex(columns=COMMON_COLUMNS) for df in source_dfs if df is not None and not df.empty]
     if not frames:
         return pd.DataFrame(columns=COMMON_COLUMNS)
 
-    return add_offer_ids(pd.concat(frames, ignore_index=True))
+    df = pd.concat(frames, ignore_index=True)
+    df["offer_id"] = [make_offer_id(c, t) for c, t in zip(df["company"], df["title"])]
+    return df.drop_duplicates(subset="offer_id", keep="first").reset_index(drop=True)
 
 
 def _safe_collect(source_name, collect_fn):
@@ -281,111 +211,73 @@ def log_counts_per_source(df, stage):
     logger.info("[%s] %d ofertas (%s)", stage, len(df), counts)
 
 
-def run_pipeline():
-    logger.info("Starting pipeline...")
+def evaluate_new_offers(conn, df_to_evaluate):
+    """Evalúa con el LLM, calcula el score y guarda cada oferta en la BD. Devuelve los offer_id evaluados."""
+    profile = load_profile()
+    evaluated_ids = []
 
-    # ✅ Asegurar directorios necesarios (IMPORTANTE para GitHub Actions)
+    for i, row in enumerate(df_to_evaluate.to_dict(orient="records"), start=1):
+        try:
+            result = evaluate_offer(row, profile)
+        except anthropic.AuthenticationError:
+            logger.error("LLM: ANTHROPIC_API_KEY inválida. Se detiene la evaluación (las ofertas quedan pendientes).")
+            break
+        except Exception:
+            logger.exception("LLM: fallo evaluando '%s'. Se reintentará otro día.", row.get("title"))
+            continue
+        if result.get("_parse_error"):
+            continue
+
+        match_score = compute_match_score({**row, **result})
+        db.save_evaluation(conn, row["offer_id"], result, match_score)  # commit por oferta
+        evaluated_ids.append(row["offer_id"])
+        logger.info(
+            "[%d/%d] [%s] %s — %s — %s%%",
+            i, len(df_to_evaluate), row.get("source", "N/D"),
+            row.get("company", "N/D"), row.get("title", "N/D"), match_score,
+        )
+
+    return evaluated_ids
+
+
+def run_pipeline(conn):
+    logger.info("Starting pipeline...")
     os.makedirs("data/processed", exist_ok=True)
     os.makedirs("docs/data", exist_ok=True)
-
-    # --- 1. Recolección (cada conector persiste su histórico y devuelve SOLO ofertas nuevas de hoy) ---
-    df = unify_offers([_safe_collect(name, fn) for name, fn in ACTIVE_SOURCES])
-    log_counts_per_source(df, "Recolectadas hoy")
-
-    # --- 2. Limpieza básica y normalización de fechas ---
-    # IMPORTANTE: normalizar fechas ANTES del fillna para no convertir fechas ausentes en "N/D"
-    if df.empty or "date_tracked" not in df.columns:
-        logger.warning("No offers collected today from any source.")
-        return pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
-
-    df["date_tracked"] = pd.to_datetime(df["date_tracked"], errors="coerce").dt.date
     today = date.today()
 
-    # --- 3. Filtrar SOLO hoy ---
-    df_today = df[df["date_tracked"] == today].copy()
-    log_counts_per_source(df_today, "Con fecha de hoy")
+    applied = db.run_migrations(conn)
+    if applied:
+        logger.info("DB: migraciones aplicadas: %s", ", ".join(applied))
 
-    # --- 4. Filtro rápido de keywords ---
-    df_today = df_today[df_today.apply(quick_filter, axis=1)]
-    log_counts_per_source(df_today, "Tras filtro rápido")
+    # --- 1. Recolección: todas las ofertas que devuelven hoy las fuentes activas ---
+    df = unify_offers([_safe_collect(name, fn) for name, fn in ACTIVE_SOURCES])
+    log_counts_per_source(df, "Recolectadas hoy (únicas)")
 
-    # La misma oferta llega varias veces (una por keyword y/o por fuente): evaluar solo una
-    df_today = df_today.drop_duplicates(subset="offer_id", keep="first")
-    log_counts_per_source(df_today, "Únicas por offer_id")
+    # --- 2. Registro en BD: nuevas ofertas, last_seen y avistamiento del día (sin LLM) ---
+    if not df.empty:
+        db.record_collected_offers(conn, df, today)
 
-    # --- 5. Cargar histórico procesado (dedupe global por offer_id entre fuentes y días) ---
-    df_procesado_previo = load_processed_history()
-    ids_ya_evaluados = set(df_procesado_previo["offer_id"].dropna())
+    # --- 3. Selección para el LLM: no evaluadas aún y que pasan el filtro rápido ---
+    unevaluated = db.get_unevaluated_ids(conn, df["offer_id"]) if not df.empty else set()
+    df_to_evaluate = df[df["offer_id"].isin(unevaluated)]
+    df_to_evaluate = df_to_evaluate[df_to_evaluate.apply(quick_filter, axis=1)] if not df_to_evaluate.empty else df_to_evaluate
+    log_counts_per_source(df_to_evaluate, "Nuevas a evaluar")
 
-    # --- 6. Detectar nuevas (no duplicadas contra el histórico global) ---
-    df_nuevas = df_today[~df_today["offer_id"].isin(ids_ya_evaluados)].copy()
-    log_counts_per_source(df_nuevas, "Nuevas a evaluar")
+    # --- 4. Evaluación (cada oferta se guarda al momento) ---
+    evaluated_ids = evaluate_new_offers(conn, df_to_evaluate) if not df_to_evaluate.empty else []
 
-    # --- 7. Evaluación ---
-    if df_nuevas.empty:
-        logger.info("No new offers to evaluate.")
-        df_final = df_procesado_previo
-
-    else:
-        profile = load_profile()
-        resultados = []
-
-        for i, (_, row) in enumerate(df_nuevas.iterrows(), start=1):
-            resultado = evaluate_offer(row, profile)
-            logger.info(
-                "[%d/%d] [%s] %s — %s%%",
-                i, len(df_nuevas), row.get("source", "N/D"),
-                row.get("company", "N/D"), resultado.get("match_score"),
-            )
-            resultados.append(resultado)
-
-        eval_df = pd.json_normalize(resultados)
-
-        df_nuevas_evaluadas = pd.concat(
-            [df_nuevas.reset_index(drop=True), eval_df.reset_index(drop=True)],
-            axis=1
-        )
-
-        df_nuevas_evaluadas["match_score"] = df_nuevas_evaluadas.apply(
-            compute_match_score, axis=1
-        )
-        df_nuevas_evaluadas["notified_at"] = ""
-
-        frames = [df for df in (df_procesado_previo, df_nuevas_evaluadas) if not df.empty]
-        df_final = pd.concat(frames, ignore_index=True)
-
-        # Deduplicación por offer_id: se conserva la fila original (y su notified_at)
-        df_final = df_final.drop_duplicates(subset="offer_id", keep="first")
-
-    # --- 8. Guardado (histórico procesado común, lo consume dashboard/app.py) ---
-    if not df_final.empty:
-        save_processed_history(df_final)
-
-    df_final = df_final.fillna("N/D")
-
-    if "match_score" not in df_final.columns:
-        df_final["match_score"] = 0
-
-    # --- 9. Outputs ---
-    df_all_sorted = df_final.sort_values("match_score", ascending=False)
-
-    df_today_final = df_final[df_final["date_tracked"] == today]
-    df_today_sorted = df_today_final.sort_values("match_score", ascending=False)
-
-    top_offers = df_today_sorted[
-        df_today_sorted["match_score"] >= MATCH_THRESHOLD
-    ]
+    # --- 5. Salidas: candidatas a notificar, leídas de la BD ---
+    candidates = db.fetch_notification_candidates(conn, evaluated_ids, MATCH_THRESHOLD)
+    df_today_sorted = candidates[candidates["evaluated_now"]] if not candidates.empty else candidates
+    top_offers = candidates[candidates["match_score"] >= MATCH_THRESHOLD] if not candidates.empty else candidates
 
     if not top_offers.empty:
-        top_offers.to_csv(
-            f"data/processed/alerts_{today}.csv",
-            index=False
-        )
+        top_offers.to_csv(f"data/processed/alerts_{today}.csv", index=False)
 
-    logger.info("Done -> %d offers above threshold today.", len(top_offers))
-    log_counts_per_source(top_offers, "Sobre el umbral hoy")
-
-    return df_today_sorted, top_offers, df_all_sorted
+    logger.info("Done -> %d evaluated now, %d above threshold pending notification.",
+                len(evaluated_ids), len(top_offers))
+    return df_today_sorted, top_offers
 
 
 def _source_counts(df):
@@ -395,21 +287,11 @@ def _source_counts(df):
     return " | ".join(f"{name}: {int(counts.get(name, 0))}" for name, _ in ACTIVE_SOURCES)
 
 
-def _pending(df):
-    """Filas que todavía no se han notificado por Telegram."""
-    if df is None or df.empty or "notified_at" not in df.columns:
-        return df
-    return df[df["notified_at"].isin(["", "N/D"])]
-
-
 def construct_message(df_today_sorted, top_offers):
     """
-    Construye el mensaje de Telegram. Solo incluye ofertas de hoy aún no notificadas.
+    Construye el mensaje de Telegram con ofertas aún no notificadas.
     Devuelve (mensaje, offer_ids_incluidos) para marcarlas como notificadas tras el envío.
     """
-    df_today_sorted = _pending(df_today_sorted)
-    top_offers = _pending(top_offers)
-
     header = [
         f"*Daily summary — {date.today()}*",
         f"THRESHOLD = {MATCH_THRESHOLD}%",
@@ -417,7 +299,7 @@ def construct_message(df_today_sorted, top_offers):
         "",
     ]
 
-    # Caso 1: hay ofertas de hoy que superan el umbral
+    # Caso 1: hay ofertas que superan el umbral
     if not top_offers.empty:
         lines = header
         sent = top_offers.head(10)
@@ -450,16 +332,17 @@ if __name__ == "__main__":
         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
     )
 
-    df_today_sorted, top_offers, _ = run_pipeline()
+    with db.get_connection() as conn:
+        df_today_sorted, top_offers = run_pipeline(conn)
 
-    export_web_json(df_today_sorted, top_offers)
-    logger.info("Web JSON exported to docs/data/offers.json")
+        export_web_json(df_today_sorted, top_offers)
+        logger.info("Web JSON exported to docs/data/offers.json")
 
-    message, notified_ids = construct_message(df_today_sorted, top_offers)
+        message, notified_ids = construct_message(df_today_sorted, top_offers)
 
-    sent_ok = send_message_telegram(message)
-    if sent_ok:
-        logger.info("Telegram notification sent successfully.")
-        mark_offers_notified(notified_ids)
-    else:
-        logger.error("Telegram notification FAILED (check notifier logs).")
+        sent_ok = send_message_telegram(message)
+        if sent_ok:
+            logger.info("Telegram notification sent successfully.")
+            logger.info("Marcadas %d ofertas como notificadas.", db.mark_notified(conn, notified_ids))
+        else:
+            logger.error("Telegram notification FAILED (check notifier logs).")

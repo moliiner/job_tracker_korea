@@ -1,93 +1,77 @@
-import streamlit as st
+import os
+import sys
+
 import pandas as pd
-import re
+import streamlit as st
+
+sys.path.append(os.path.join(os.path.dirname(__file__), "..", "db"))
+import database as db  # noqa: E402
 
 st.set_page_config(layout="wide")
 st.title("JOB TRACKER — Seoul")
 
-df = pd.read_csv("state/processed_offers.csv")
 
-# publication_date puede no estar disponible según lo que devuelva Jooble;
-# lo tratamos como opcional en vez de asumir que siempre existe
-if "publication_date" in df.columns:
-    df["publication_date"] = pd.to_datetime(df["publication_date"], errors="coerce")
+@st.cache_data(ttl=600)
+def load(sql):
+    with db.get_connection() as conn:
+        return db.query_df(conn, sql)
 
-def clean_technologies(value):
-    """
-    'technologies_found' llega del LLM como lista de Python, pero al pasar
-    por CSV se guarda como texto tipo "['Python', 'SQL']" — esta función
-    limpia ese formato para poder explotarla en el gráfico.
-    """
-    if pd.isna(value):
-        return []
-    limpio = re.sub(r"[\[\]']", "", str(value))
-    return [t.strip() for t in limpio.split(",") if t.strip()]
 
-technologies_per_offer = df["technologies_found"].apply(clean_technologies)
+df = load("SELECT * FROM v_offers")
+evaluated = df[df["evaluated_at"].notna()]
 
 # --- KPIs superiores, siempre visibles ---
 col1, col2, col3, col4 = st.columns(4)
 col1.metric("Tracked offers", len(df))
-col2.metric("Avg. visa likelihood", f"{df['visa_sponsorship_likelihood'].mean():.0f}%")
+col2.metric("Avg. visa likelihood", f"{evaluated['visa_sponsorship_likelihood'].mean():.0f}%")
 col3.metric("Unique companies", df["company"].nunique())
-if "publication_date" in df.columns and df["publication_date"].notna().any():
-    col4.metric("Last update", df["publication_date"].max().strftime("%d/%m/%Y"))
-else:
-    col4.metric("Last update", "N/D")
+col4.metric("Last update", pd.to_datetime(df["last_seen"]).max().strftime("%d/%m/%Y") if not df.empty else "N/D")
 
-tab1, tab2, tab3, tab4 = st.tabs(["Technologies", "Trends", "Location and salary", "Filterable table"])
+tab1, tab2, tab3, tab4 = st.tabs(["Skills", "Trends", "Companies & languages", "Filterable table"])
 
 with tab1:
-    st.subheader("Most used technologies")
-    st.bar_chart(technologies_per_offer.explode().value_counts())
-
-    st.subheader("Technologies most associated with high visa-likelihood offers")
-    # Ya no existe un booleano "mentions_visa"; usamos un umbral sobre
-    # la probabilidad estimada por el LLM (0-100) como proxy de "positivo"
-    df_high_visa = df[df["visa_sponsorship_likelihood"] >= 50]
-    tech_visa = df_high_visa["technologies_found"].apply(clean_technologies).explode().value_counts()
-    st.bar_chart(tech_visa)
+    st.subheader("Most requested skills")
+    st.caption("Only offers evaluated with full skill extraction (evaluation_version >= 2).")
+    skills = load("SELECT * FROM v_skill_ranking")
+    if skills.empty:
+        st.info("No skills extracted yet: they will appear as new offers are evaluated.")
+    else:
+        st.bar_chart(skills.head(25).set_index("skill")["offers"])
+        st.dataframe(skills, width="stretch")
 
 with tab2:
-    if "publication_date" in df.columns:
-        st.subheader("Tracked offers by week")
-        offers_per_week = df.set_index("publication_date").resample("W").size()
-        st.line_chart(offers_per_week)
-
-    st.subheader("Avg. visa likelihood by source")
-    if "source" in df.columns:
-        visa_per_source = df.groupby("source")["visa_sponsorship_likelihood"].mean()
-        st.bar_chart(visa_per_source)
+    st.subheader("Demand by month")
+    demand = load("SELECT * FROM v_monthly_demand")
+    if not demand.empty:
+        st.markdown("**Active offers per month** (seen at least one day that month)")
+        st.bar_chart(demand.pivot_table(index="month", columns="role_category", values="active_offers", aggfunc="sum"))
+        st.markdown("**New offers per month**")
+        st.bar_chart(demand.pivot_table(index="month", columns="role_category", values="new_offers", aggfunc="sum"))
 
 with tab3:
     col_a, col_b = st.columns(2)
     with col_a:
-        st.subheader("Tracked offers by district")
-        if "location" in df.columns:
-            st.bar_chart(df["location"].value_counts())
+        st.subheader("Top hiring companies")
+        st.dataframe(load("SELECT * FROM v_top_companies"), width="stretch")
     with col_b:
-        st.subheader("Salary distribution (yearly KRW)")
-        if "min_salary/max_salary" in df.columns:
-            separated_salaries = df["min_salary/max_salary"].str.split("/", expand=True)
-            separated_salaries.columns = ["min_salary", "max_salary"]
-            separated_salaries["min_salary"] = pd.to_numeric(separated_salaries["min_salary"], errors="coerce")
-            separated_salaries["max_salary"] = pd.to_numeric(separated_salaries["max_salary"], errors="coerce")
-            st.bar_chart(separated_salaries[["min_salary", "max_salary"]].mean())
+        st.subheader("English & visa openness")
+        st.dataframe(load("SELECT * FROM v_language_visa"), width="stretch")
 
 with tab4:
     st.subheader("Explore the tracked offers, ranked by match score")
-    col_f1, col_f2 = st.columns(2)
+    col_f1, col_f2, col_f3 = st.columns(3)
     with col_f1:
-        role_filter = st.multiselect(
-            "Role category",
-            df["role_category"].dropna().unique() if "role_category" in df.columns else []
-        )
+        role_filter = st.multiselect("Role category", sorted(evaluated["role_category"].dropna().unique()))
     with col_f2:
+        company_filter = st.multiselect("Company", sorted(df["company"].dropna().unique()))
+    with col_f3:
         min_visa_likelihood = st.slider("Minimum visa likelihood (%)", 0, 100, 0)
 
-    df_filtered = df.sort_values("match_score", ascending=False).copy()
+    df_filtered = evaluated.sort_values("match_score", ascending=False)
     if role_filter:
         df_filtered = df_filtered[df_filtered["role_category"].isin(role_filter)]
-    df_filtered = df_filtered[df_filtered["visa_sponsorship_likelihood"] >= min_visa_likelihood]
+    if company_filter:
+        df_filtered = df_filtered[df_filtered["company"].isin(company_filter)]
+    df_filtered = df_filtered[df_filtered["visa_sponsorship_likelihood"].fillna(0) >= min_visa_likelihood]
 
-    st.dataframe(df_filtered, use_container_width=True)
+    st.dataframe(df_filtered, width="stretch")

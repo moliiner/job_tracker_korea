@@ -9,7 +9,8 @@ from datetime import datetime
 load_dotenv()
 API_KEY = os.getenv("JOOBLE_API_KEY")
 
-RAW_OFFERS_CSV = os.path.join("data", "raw", "offers.csv")
+# Histórico persistente de Jooble (en state/, lo commitea el workflow de GitHub Actions)
+RAW_OFFERS_CSV = os.path.join("state", "jooble_offers.csv")
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +51,7 @@ def is_korean_location(location_text):
 
 def collect_new_offers(keywords_list):
     """
-    Scrapea Jooble, persiste el histórico en CSV (data/raw/offers.csv) y
+    Scrapea Jooble, persiste el histórico en CSV (state/jooble_offers.csv) y
     devuelve SOLO las ofertas nuevas de hoy (las que no estaban en el histórico).
     """
     all_dfs = [offers_to_dataframe(fetch_jooble_offers(kw)) for kw in keywords_list]

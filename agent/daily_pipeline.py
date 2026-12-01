@@ -1,7 +1,10 @@
 import ast
+import hashlib
+import re
 import sys
 import os
 import logging
+import unicodedata
 import pandas as pd
 import json
 from datetime import date, datetime
@@ -19,9 +22,13 @@ logger = logging.getLogger(__name__)
 
 MATCH_THRESHOLD = 50
 
-PROCESSED_OFFERS_CSV = os.path.join("data", "processed", "processed_offers.csv")
+# Persistent state: lives in state/ (committed by the GitHub Actions workflow) so that
+# each daily run remembers which offers were already evaluated and notified.
+STATE_DIR = "state"
+PROCESSED_OFFERS_CSV = os.path.join(STATE_DIR, "processed_offers.csv")
 
 COMMON_COLUMNS = [
+    "offer_id",
     "company",
     "title",
     "location",
@@ -159,9 +166,81 @@ def load_profile():
         return f.read()
 
 
+def _normalize_text(value):
+    """Minúsculas, Unicode NFKC y sin espacios/símbolos (conserva letras coreanas)."""
+    if pd.isna(value):
+        return ""
+    text = unicodedata.normalize("NFKC", str(value)).lower()
+    return re.sub(r"[\W_]+", "", text)
+
+
+def make_offer_id(company, title):
+    """
+    Identificador estable de una oferta basado en empresa + título normalizados.
+    No depende del link, que cambia entre búsquedas y entre fuentes (Jooble/Careerjet).
+    """
+    key = f"{_normalize_text(company)}|{_normalize_text(title)}"
+    return hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+
+
+def add_offer_ids(df):
+    if df.empty:
+        df["offer_id"] = pd.Series(dtype=str)
+        return df
+    df["offer_id"] = [make_offer_id(c, t) for c, t in zip(df["company"], df["title"])]
+    return df
+
+
+def load_processed_history():
+    """
+    Carga el histórico de ofertas ya evaluadas. Garantiza las columnas `offer_id` y
+    `notified_at` ("" = aún no notificada). Filas antiguas sin `notified_at` se marcan
+    como "legacy" para no reenviarlas.
+    """
+    if not (os.path.exists(PROCESSED_OFFERS_CSV) and os.path.getsize(PROCESSED_OFFERS_CSV) > 0):
+        return pd.DataFrame(columns=COMMON_COLUMNS + ["notified_at"])
+
+    df = pd.read_csv(PROCESSED_OFFERS_CSV)
+
+    if "date_tracked" in df.columns:
+        df["date_tracked"] = pd.to_datetime(df["date_tracked"], errors="coerce").dt.date
+
+    if "offer_id" not in df.columns:
+        df["offer_id"] = None
+    missing_id = df["offer_id"].isna()
+    df.loc[missing_id, "offer_id"] = [
+        make_offer_id(c, t) for c, t in zip(df.loc[missing_id, "company"], df.loc[missing_id, "title"])
+    ]
+
+    if "notified_at" not in df.columns:
+        df["notified_at"] = "legacy"
+    df["notified_at"] = df["notified_at"].fillna("").astype(str)
+
+    return df
+
+
+def save_processed_history(df):
+    os.makedirs(STATE_DIR, exist_ok=True)
+    df.to_csv(PROCESSED_OFFERS_CSV, index=False)
+
+
+def mark_offers_notified(offer_ids):
+    """Marca como notificadas (con timestamp) las ofertas enviadas a Telegram."""
+    offer_ids = set(offer_ids)
+    if not offer_ids:
+        return
+    df = load_processed_history()
+    if df.empty:
+        return
+    mask = df["offer_id"].isin(offer_ids) & (df["notified_at"] == "")
+    df.loc[mask, "notified_at"] = datetime.now().isoformat(timespec="seconds")
+    save_processed_history(df)
+    logger.info("Marcadas %d ofertas como notificadas.", int(mask.sum()))
+
+
 def unify_offers(df_jooble, df_careerjet):
     """
-    Normaliza ambas fuentes a un esquema común (con campo `source`) y las une
+    Normaliza ambas fuentes a un esquema común (con campo `source` y `offer_id`) y las une
     en un único DataFrame en memoria. Estructura única para guardado, web y Telegram.
     """
     frames = []
@@ -173,7 +252,7 @@ def unify_offers(df_jooble, df_careerjet):
     if not frames:
         return pd.DataFrame(columns=COMMON_COLUMNS)
 
-    return pd.concat(frames, ignore_index=True)
+    return add_offer_ids(pd.concat(frames, ignore_index=True))
 
 
 def log_counts_per_source(df, stage):
@@ -215,22 +294,16 @@ def run_pipeline():
     df_today = df_today[df_today.apply(quick_filter, axis=1)]
     log_counts_per_source(df_today, "Tras filtro rápido")
 
-    # --- 5. Cargar histórico procesado (dedupe global por link entre fuentes) ---
-    if os.path.exists(PROCESSED_OFFERS_CSV) and os.path.getsize(PROCESSED_OFFERS_CSV) > 0:
-        df_procesado_previo = pd.read_csv(PROCESSED_OFFERS_CSV)
+    # La misma oferta llega varias veces (una por keyword y/o por fuente): evaluar solo una
+    df_today = df_today.drop_duplicates(subset="offer_id", keep="first")
+    log_counts_per_source(df_today, "Únicas por offer_id")
 
-        if "date_tracked" in df_procesado_previo.columns:
-            df_procesado_previo["date_tracked"] = pd.to_datetime(
-                df_procesado_previo["date_tracked"], errors="coerce"
-            ).dt.date
-
-        links_ya_evaluados = set(df_procesado_previo.get("link", []).dropna())
-    else:
-        df_procesado_previo = pd.DataFrame()
-        links_ya_evaluados = set()
+    # --- 5. Cargar histórico procesado (dedupe global por offer_id entre fuentes y días) ---
+    df_procesado_previo = load_processed_history()
+    ids_ya_evaluados = set(df_procesado_previo["offer_id"].dropna())
 
     # --- 6. Detectar nuevas (no duplicadas contra el histórico global) ---
-    df_nuevas = df_today[~df_today["link"].isin(links_ya_evaluados)].copy()
+    df_nuevas = df_today[~df_today["offer_id"].isin(ids_ya_evaluados)].copy()
     log_counts_per_source(df_nuevas, "Nuevas a evaluar")
 
     # --- 7. Evaluación ---
@@ -261,18 +334,17 @@ def run_pipeline():
         df_nuevas_evaluadas["match_score"] = df_nuevas_evaluadas.apply(
             compute_match_score, axis=1
         )
+        df_nuevas_evaluadas["notified_at"] = ""
 
-        df_final = pd.concat(
-            [df_procesado_previo, df_nuevas_evaluadas],
-            ignore_index=True
-        )
+        frames = [df for df in (df_procesado_previo, df_nuevas_evaluadas) if not df.empty]
+        df_final = pd.concat(frames, ignore_index=True)
 
-        # Deduplicación robusta por link
-        df_final = df_final.drop_duplicates(subset="link", keep="last")
+        # Deduplicación por offer_id: se conserva la fila original (y su notified_at)
+        df_final = df_final.drop_duplicates(subset="offer_id", keep="first")
 
     # --- 8. Guardado (histórico procesado común, lo consume dashboard/app.py) ---
     if not df_final.empty:
-        df_final.to_csv(PROCESSED_OFFERS_CSV, index=False)
+        save_processed_history(df_final)
 
     df_final = df_final.fillna("N/D")
 
@@ -309,7 +381,20 @@ def _source_counts(df):
     return f"Jooble: {int(counts.get('Jooble', 0))} | Careerjet: {int(counts.get('Careerjet', 0))}"
 
 
-def construct_message(df_today_sorted, top_offers, df_all_sorted):
+def _pending(df):
+    """Filas que todavía no se han notificado por Telegram."""
+    if df is None or df.empty or "notified_at" not in df.columns:
+        return df
+    return df[df["notified_at"].isin(["", "N/D"])]
+
+
+def construct_message(df_today_sorted, top_offers):
+    """
+    Construye el mensaje de Telegram. Solo incluye ofertas de hoy aún no notificadas.
+    Devuelve (mensaje, offer_ids_incluidos) para marcarlas como notificadas tras el envío.
+    """
+    df_today_sorted = _pending(df_today_sorted)
+    top_offers = _pending(top_offers)
 
     header = [
         f"*Daily summary — {date.today()}*",
@@ -321,31 +406,28 @@ def construct_message(df_today_sorted, top_offers, df_all_sorted):
     # Caso 1: hay ofertas de hoy que superan el umbral
     if not top_offers.empty:
         lines = header
-        for _, row in top_offers.head(10).iterrows():
+        sent = top_offers.head(10)
+        for _, row in sent.iterrows():
             lines.append(
                 f"🟢 *{row.get('company','N/D')}* — {row.get('title','N/D')} [{row.get('source','N/D')}]\n"
                 f"{row.get('link','N/D')}\n"
                 f"Match: {row.get('match_score','N/D')}% | Visa: {row.get('visa_sponsorship_likelihood','N/D')}%\n"
                 f"_{row.get('reasoning','')}_\n"
             )
-        return "\n".join(lines)
+        return "\n".join(lines), list(sent["offer_id"])
 
     # Caso 2: hubo ofertas nuevas hoy, pero ninguna superó el umbral
     if not df_today_sorted.empty:
         lines = header + ["No offers reached the match threshold today. Showing today's top 5 anyway:", ""]
-        for _, row in df_today_sorted.head(5).iterrows():
+        sent = df_today_sorted.head(5)
+        for _, row in sent.iterrows():
             lines.append(
                 f"🟠 [{row.get('source','N/D')}] *{row.get('company','N/D')}* — {row.get('title','N/D')} — {row.get('link','N/D')} — Match: {row.get('match_score','N/D')}%"
             )
-        return "\n".join(lines)
+        return "\n".join(lines), list(sent["offer_id"])
 
-    # Caso 3: no se evaluó NINGUNA oferta nueva hoy (todas ya estaban vistas en ninguna fuente)
-    lines = header + ["No new offers were found today across any source.", "Best matches from previous days, for reference:", ""]
-    for _, row in df_all_sorted.head(5).iterrows():
-        lines.append(
-            f"⚪ *{row.get('company','N/D')}* — {row.get('title','N/D')} — {row.get('link','N/D')} — Match: {row.get('match_score','N/D')}%"
-        )
-    return "\n".join(lines)
+    # Caso 3: no hay ofertas nuevas sin notificar. Aviso corto (no se repiten ofertas antiguas).
+    return f"*Daily summary — {date.today()}*\nNo new offers today.", []
 
 
 if __name__ == "__main__":
@@ -354,15 +436,16 @@ if __name__ == "__main__":
         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
     )
 
-    df_today_sorted, top_offers, df_all_sorted = run_pipeline()
+    df_today_sorted, top_offers, _ = run_pipeline()
 
     export_web_json(df_today_sorted, top_offers)
     logger.info("Web JSON exported to docs/data/offers.json")
 
-    message = construct_message(df_today_sorted, top_offers, df_all_sorted)
+    message, notified_ids = construct_message(df_today_sorted, top_offers)
 
     sent_ok = send_message_telegram(message)
     if sent_ok:
         logger.info("Telegram notification sent successfully.")
+        mark_offers_notified(notified_ids)
     else:
         logger.error("Telegram notification FAILED (check notifier logs).")

@@ -5,7 +5,7 @@ import re
 st.set_page_config(layout="wide")
 st.title("JOB TRACKER — Seoul")
 
-df = pd.read_csv("data/processed/processed_offers.csv")
+df = pd.read_csv("state/processed_offers.csv")
 
 # publication_date puede no estar disponible según lo que devuelva Jooble;
 # lo tratamos como opcional en vez de asumir que siempre existe

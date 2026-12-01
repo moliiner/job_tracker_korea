@@ -89,7 +89,7 @@ This ensures:
 
 * Queries APIs (Jooble & Careerjet currently)
 * Filters Korea-based roles
-* Stores data in `data/raw/offers.csv`
+* Stores data in `state/jooble_offers.csv`
 
 ### 2. Track Fresh Data
 
@@ -127,7 +127,7 @@ Match Score =
 
 ### 6. Store Results
 
-* Saved in `processed_offers.csv`
+* Saved in `state/processed_offers.csv` (persisted between runs; each offer has an `offer_id` and a `notified_at` so it is only sent once)
 * Never re-evaluated twice
 
 ### 7. Notify

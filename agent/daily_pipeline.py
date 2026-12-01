@@ -15,6 +15,15 @@ sys.path.append(os.path.join(os.path.dirname(__file__), "..", "model"))
 from jooble_connector import collect_new_offers as collect_jooble_offers
 from careerjet_connector import collect_new_offers as collect_careerjet_offers
 
+# Fuentes de ofertas: (nombre, función de recolección, activa).
+# Careerjet desactivada: su API legacy está cerrada y la v4 exige IP fija declarada
+# (incompatible con GitHub Actions) y sus condiciones no encajan con este uso.
+SOURCES = [
+    ("Jooble", collect_jooble_offers, True),
+    ("Careerjet", collect_careerjet_offers, False),
+]
+ACTIVE_SOURCES = [(name, fn) for name, fn, enabled in SOURCES if enabled]
+
 from llm_judge import evaluate_offer
 from notifier import send_message_telegram
 
@@ -238,13 +247,13 @@ def mark_offers_notified(offer_ids):
     logger.info("Marcadas %d ofertas como notificadas.", int(mask.sum()))
 
 
-def unify_offers(df_jooble, df_careerjet):
+def unify_offers(source_dfs):
     """
     Normaliza ambas fuentes a un esquema común (con campo `source` y `offer_id`) y las une
     en un único DataFrame en memoria. Estructura única para guardado, web y Telegram.
     """
     frames = []
-    for df in (df_jooble, df_careerjet):
+    for df in source_dfs:
         if df is None or df.empty:
             continue
         frames.append(df.reindex(columns=COMMON_COLUMNS))
@@ -253,6 +262,15 @@ def unify_offers(df_jooble, df_careerjet):
         return pd.DataFrame(columns=COMMON_COLUMNS)
 
     return add_offer_ids(pd.concat(frames, ignore_index=True))
+
+
+def _safe_collect(source_name, collect_fn):
+    """Ejecuta un conector; si falla, lo registra y sigue con las demás fuentes."""
+    try:
+        return collect_fn(KEYWORDS)
+    except Exception:
+        logger.exception("%s: fallo al recolectar ofertas. Se continúa sin esta fuente.", source_name)
+        return pd.DataFrame()
 
 
 def log_counts_per_source(df, stage):
@@ -271,10 +289,7 @@ def run_pipeline():
     os.makedirs("docs/data", exist_ok=True)
 
     # --- 1. Recolección (cada conector persiste su histórico y devuelve SOLO ofertas nuevas de hoy) ---
-    df_jooble = collect_jooble_offers(KEYWORDS)
-    df_careerjet = collect_careerjet_offers(KEYWORDS)
-
-    df = unify_offers(df_jooble, df_careerjet)
+    df = unify_offers([_safe_collect(name, fn) for name, fn in ACTIVE_SOURCES])
     log_counts_per_source(df, "Recolectadas hoy")
 
     # --- 2. Limpieza básica y normalización de fechas ---
@@ -375,10 +390,9 @@ def run_pipeline():
 
 def _source_counts(df):
     """Resumen 'Fuente: N' a partir de la columna source (vacío si no aplica)."""
-    if df is None or df.empty or "source" not in df.columns:
-        return "Jooble: 0 | Careerjet: 0"
-    counts = df["source"].value_counts()
-    return f"Jooble: {int(counts.get('Jooble', 0))} | Careerjet: {int(counts.get('Careerjet', 0))}"
+    has_counts = df is not None and not df.empty and "source" in df.columns
+    counts = df["source"].value_counts() if has_counts else {}
+    return " | ".join(f"{name}: {int(counts.get(name, 0))}" for name, _ in ACTIVE_SOURCES)
 
 
 def _pending(df):

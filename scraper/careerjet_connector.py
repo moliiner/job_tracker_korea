@@ -32,8 +32,21 @@ def fetch_careerjet_offers(keywords, location="Seoul"):
         "Referer": "https://www.jobtrackerkorea.dev"
     }
     response = requests.get(url, params=params, headers=headers, timeout=30)
-    response.raise_for_status()
-    return response.json().get("jobs", [])
+    try:
+        data = response.json()
+    except ValueError:
+        response.raise_for_status()
+        raise
+
+    # Careerjet devuelve los errores como {"type": "ERROR", "error": "..."}, a veces con HTTP 200.
+    # Antes se ignoraban y parecía que simplemente no había ofertas.
+    if data.get("type") != "JOBS":
+        logger.error(
+            "Careerjet: respuesta no válida para '%s' (HTTP %d, type=%s): %s",
+            keywords, response.status_code, data.get("type"), data.get("error") or data.get("message"),
+        )
+        return []
+    return data.get("jobs", [])
 
 def offers_to_dataframe(offers):
     rows = []

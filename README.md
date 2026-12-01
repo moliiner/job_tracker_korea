@@ -64,7 +64,7 @@ project/
 | Source         | Status      | Notes                                 |
 | -------------- | ----------- | ------------------------------------- |
 | **Jooble**     | ✅ Active  | Aggregator with Korea coverage        |
-| **Careerjet**  | ✅ Active  | Aggregator with Korea coverage        |
+| **Careerjet**  | ⏸️ Disabled | Legacy API closed; v4 requires a fixed declared IP |
 | **Work-Net**   | 🔜 Planned | Requires Korean identity verification |
 
 ---
@@ -87,7 +87,7 @@ This ensures:
 
 ### 1. Collect Offers
 
-* Queries APIs (Jooble & Careerjet currently)
+* Queries APIs (Jooble currently; Careerjet disabled)
 * Filters Korea-based roles
 * Stores data in `state/jooble_offers.csv`
 

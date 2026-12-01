@@ -33,17 +33,33 @@ COMMON_COLUMNS = [
 ]
 
 KEYWORDS = [
-    "data analyst",
-    "data scientist",
+    "software engineer",
+    "backend developer",
+    ".NET developer",
+    "python developer",
+    "full stack developer",
+    "java developer",
+    "data engineer",
+    "ERP developer",
     "ai engineer",
-    "data analyst visa sponsorship",
-    "data scientist visa sponsorship",
-    "ai engineer visa sponsorship",
-    "data analyst E-7 visa",
-    "data scientist E-7 visa",
-    "ai engineer E-7 visa",
-    "korea relocation"
+    "software engineer visa sponsorship",
+    "developer E-7 visa",
+    "data analyst",
 ]
+
+# Role categories (from llm_judge) and the points each one adds to the match score.
+# Core developer roles score highest; data analyst/scientist are a secondary fit.
+ROLE_CATEGORY_POINTS = {
+    "backend": 15,
+    "fullstack": 15,
+    "data_engineer": 15,
+    "erp_integration": 15,
+    "ai_engineer": 15,
+    "data_analyst": 10,
+    "data_scientist": 10,
+}
+
+KOREAN_LOCATION_KEYWORDS = ["korea", "seoul", "pangyo", "gangnam", "incheon", "busan", "seongnam"]
 
 def export_web_json(df_today_sorted, top_offers):
     output_path = "docs/data/offers.json"
@@ -91,11 +107,11 @@ def compute_match_score(row):
         pass
 
     # --- Role Category (15 points) ---
-    if row.get("role_category") in ["analyst", "scientist", "ai_engineer"]:
-        score += 15
+    score += ROLE_CATEGORY_POINTS.get(row.get("role_category"), 0)
 
     # --- Location (10 points) ---
-    if "korea" in str(row.get("location", "")).lower():
+    location = str(row.get("location", "")).lower()
+    if any(k in location for k in KOREAN_LOCATION_KEYWORDS):
         score += 10
 
     # --- Minimum Salary (5 points) ---
@@ -128,7 +144,11 @@ def compute_match_score(row):
 def quick_filter(row):
     try:
         text = f"{row.get('title','')} {row.get('description','')}".lower()
-        keywords = ["data", "python", "sql", "machine learning", "ai"]
+        keywords = [
+            "developer", "engineer", "software", "backend", "back-end", "full stack",
+            "fullstack", ".net", "c#", "java", "python", "react", "sql", "erp",
+            "data", "machine learning", "ai", "개발",
+        ]
         return any(k in text for k in keywords)
     except:
         return False

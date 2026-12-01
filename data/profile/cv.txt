@@ -1,28 +1,38 @@
 JAVIER MOLINER NAVARRO
-Software Engineer | SQL Server · ERP Systems · Data Integration
-Castellón, Spain
-+34 640 270 711
-[jamolnav@gmail.com](mailto:jamolnav@gmail.com)
+Software Developer | .NET · SQL Server · Python · React.js
+Based in Seoul, South Korea · Requires E-7 visa sponsorship · Available immediately
+010-5506-2911
+jamolnav@gmail.com
 
 ---
 
 PROFESSIONAL SUMMARY
-Software Engineer with 2+ years of hands-on experience designing SQL integration systems between ERP and WMS platforms, developing internal business-critical tools in .NET and VB.NET, and resolving 1,000+ production incidents across a large enterprise group. Full-stack background in React.js and Java (fintech). One year immersed in Korean academic and professional culture at Sejong University, South Korea. Currently pursuing Coursera, Tableau, and Google Analytics certifications and TOPIK to transition into a data analyst role in the Korean tech industry.
+Software Developer with 2+ years building backend services, integrations and internal tools for an ERP/WMS environment handling 200,000+ SKUs. I design for reliability and security (async processing, retries, audit logging, RBAC) across .NET, SQL Server, Python, Java and React.js. Hands-on with LLM integration (Claude API, structured JSON output), data pipelines and machine learning (scikit-learn, pandas) through deployed portfolio projects with CI/CD. An exchange year in Seoul (Sejong University) taught me to adapt fast to new teams and ambiguous problems. Currently living in Seoul.
+
+TARGET ROLES
+Backend / Software Developer (.NET, VB.NET, Python, Java), Full-stack Developer (React.js), Data Engineer / ETL & Integration Developer, ERP / WMS Systems Developer, Data Analyst / ML-adjacent roles, AI / LLM application developer. Open to foreigner-friendly companies in Korea offering E-7 sponsorship.
+
 ---
 
 CORE SKILLS
 
-Data & Integration:
-SQL Server, T-SQL, Stored Procedures, Triggers, Crystal Reports, Data Cleaning, Excel, ERP–WMS Integration
+Languages:
+VB.NET, Python, Java, JavaScript, T-SQL
 
-Development:
-.NET, ASP.NET MVC, VB.NET, React.js, Java, REST APIs, Microservices, AWS (Cognito, Wasabi)
+Frameworks & Libraries:
+.NET Framework, ASP.NET MVC, React.js, REST APIs, Microservices, Async/await, pandas, scikit-learn, statsmodels, Streamlit
+
+Data & AI:
+SQL Server (stored procedures, triggers, views), ETL, Data Cleaning, Crystal Reports, Excel, Claude API (LLM, structured JSON output), Machine Learning (ridge regression, gradient boosting, conformal prediction, time-series forecasting)
+
+Cloud, DevOps & Testing:
+AWS Cognito, AWS SDK for .NET, Wasabi S3 (S3 API), Git, GitHub, GitHub Actions (CI/CD), pytest, Linux / Unix
 
 Systems & Tools:
-Microsoft Dynamics 365 ERP, Manhattan SCALE WMS, SQL Server Management Studio, Git, Active Directory
+Microsoft Dynamics 365 ERP, Manhattan SCALE WMS, SQL Server Management Studio, Active Directory, Telegram Bot API
 
-Ways of Working:
-Agile / Scrum, Incident Triage & Root-Cause Analysis, Role-based Access Control, Audit Logging
+Security & Practices:
+SSO, RBAC, Audit logging, SHA-256 hashing, Active Directory, Agile / Scrum, Incident triage, Root-cause analysis
 
 ---
 
@@ -30,44 +40,56 @@ PROFESSIONAL EXPERIENCE
 
 ERP & Database Systems Analyst
 Stn CERÁMICA — STN Group, Spain
-Sept 2024 – Present
+Sept 2024 – Oct 2026
 
-* Built a .NET + SQL Server internal application managing 2,200 product formats and 200,000 SKUs, reducing manual update errors and improving data integrity across ERP–WMS systems.
-* Implemented role-based access control, full audit logging (user ID and timestamp), and Active Directory-integrated storage to secure critical master data.
-* Developed a VB.NET automation system for PDF report handling, integrating AWS Wasabi (S3 API) with SQL Server tracking, async processing, retry logic, and real-time logging.
-* Designed ERP–WMS synchronization system using SQL triggers and stored procedures, automating load-date updates for ~1,000 daily freight operations and alerting discrepancies.
-* Resolved 1,000+ ERP and SQL Server incidents across departments using Agile-based triage and root-cause analysis.
-* Architected secure cloud storage using AWS Wasabi with SHA-256 hashing for document protection.
-* Generated operational and incident reports using SQL Server and Crystal Reports.
+* Reduced manual update errors across 200,000 SKUs and 2,200 product formats with an internal .NET + SQL Server master-data application shared by ERP and WMS, secured with RBAC, a full audit log and Active Directory-integrated image storage.
+* Eliminated manual report handling with a VB.NET service that detects new PDFs, uploads them via the S3 API (Wasabi) and logs each upload in SQL Server, using async/await + CancellationToken and error-specific retries.
+* Automated DeCA regulatory delivery notes with an unattended batch application: SQL status workflow, validated Crystal Reports PDFs, upload via AWS SDK for .NET and automatic recovery of failed documents.
+* Eliminated unauthorized third-party document access with secure cloud storage using SHA-256 filename hashing.
+* Synced ~1,000 daily freight movements in real time between a driver app and the ERP via SQL triggers and stored procedures.
+* Resolved 1,000+ SQL Server and Dynamics 365 incidents in 10 months via root-cause analysis and Agile triage.
 
-Java / React.js Developer
-PaynoPain Solutions S.L. (Fintech)
+Java / React.js Developer (Internship)
+PaynoPain Solutions S.L. (Fintech), Spain
 Feb 2024 – June 2024
 
-* Implemented Single Sign-On (SSO) using Java and AWS Cognito across a microservices architecture.
-* Developed frontend features consuming REST APIs within a 4-person Agile/Scrum team using Git/GitHub in Linux environments.
+* Implemented Single Sign-On (SSO) with Java and AWS Cognito on a fintech microservices platform.
+* Shipped React.js frontend features consuming REST APIs in a 4-person Agile/Scrum team using Git/GitHub on Linux.
+
+---
+
+PORTFOLIO PROJECTS
+
+Seoul Air Quality Analysis, 2015–2025 (Python, scikit-learn, statsmodels, Streamlit, pytest, GitHub Actions)
+* Built a reproducible data pipeline over 11 years of hourly data (25 stations, 6 pollutants) from Seoul Open Data, validated against official annual means — 86.4% of 66 station-year means matched exactly.
+* Shipped a 1–3-day PM2.5 forecast (ridge, gradient boosting, conformal intervals) that cuts error by 40% vs. persistence, a Streamlit dashboard, and pytest + CI checks that every published figure matches the metrics files.
+
+AI Job Tracker — South Korea (Python, Claude API, Streamlit, SQL, GitHub Actions)
+* Deployed a daily pipeline orchestrating 2 job APIs, the Claude API and Telegram, processing only new listings to cut cost, with a deterministic scoring engine that makes LLM output reproducible.
+* Automated scheduling with GitHub Actions CI/CD and built a Streamlit front-end; official APIs only (no scraping).
+
+Seoul Rental Price Modeling (Python, scikit-learn, pytest, GitHub Actions, Streamlit)
+* Structured an end-to-end ML project on 387K records as a 21-module Python package with a 198-test pytest suite enforcing data-leakage rules, CI on GitHub Actions, pinned dependencies and a Streamlit scenario explorer.
 
 ---
 
 EDUCATION
 
 Bachelor's Degree in Computer Engineering
-Universidad Jaume I, Spain (2019 – 2024)
-Includes 1-year exchange at Sejong University, South Korea
-
-Scientific-Technological High School Diploma
-IES El Caminás (2017 – 2019)
+Universitat Jaume I, Spain (2019 – 2024)
+Includes 1-year exchange at Sejong University, Seoul, South Korea
 
 ---
 
-CERTIFICATIONS & LANGUAGES
+CERTIFICATIONS, AWARDS & LANGUAGES
 
-Certifications (in progress):
+Certification:
+* Google Advanced Data Analytics Professional Certificate (Coursera)
 
-* Google Advanced Data Analytics Professional Certificate — Foundations of Data Science (Coursera)
+Award:
+* Entrepreneurial Talent Award — RacoonGo!
 
 Languages:
-
 * Spanish (Native)
 * English (Full Professional Proficiency)
 * Korean (Conversational, TOPIK in preparation)
@@ -76,6 +98,6 @@ Languages:
 
 ADDITIONAL INFORMATION
 
-* Entrepreneurial Talent Award — RacoonGo!
-* Driving license (B)
-* Immediate availability
+* Based in Seoul, South Korea — no relocation needed
+* Requires E-7 visa sponsorship
+* Available immediately

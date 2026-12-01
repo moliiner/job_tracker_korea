@@ -15,11 +15,14 @@ CANDIDATE CV:
 {cv}
 
 IMPORTANT CONTEXT:
-- Candidate wants Data / AI roles
-- Candidate holds a Computer Science / Computer Engineering / IT Engineering degree
-- Candidate speaks English (C1) and Spanish (native)
-- Target: South Korea
-- May need visa sponsorship
+- Candidate is a Software Developer (2+ years) targeting, in order of preference:
+  backend development (.NET / VB.NET, Python, Java, SQL Server), full-stack (React.js),
+  data engineering / ETL / system integration, ERP / WMS systems development,
+  and AI / LLM application development. Data analyst / data scientist roles are a secondary fit.
+- Candidate holds a Computer Engineering degree
+- Candidate speaks Spanish (native), English (full professional) and Korean (conversational, not business-fluent)
+- Candidate is already based in Seoul, South Korea
+- Candidate requires E-7 visa sponsorship
 
 JOB OFFER:
 Company: {company}
@@ -31,7 +34,7 @@ Remote: {remote}
 Respond with ONLY a raw JSON object. Do NOT use markdown code fences (no ```json, no ```). Do NOT add any text before or after the JSON.
 
 {{
-  "role_category": "analyst" | "scientist" | "ai_engineer" | "other",
+  "role_category": "backend" | "fullstack" | "data_engineer" | "erp_integration" | "ai_engineer" | "data_analyst" | "data_scientist" | "other",
   "technologies_found": [],
   "visa_sponsorship_likelihood": 0,
   "foreigner_friendly_signal": false,
@@ -41,6 +44,10 @@ Respond with ONLY a raw JSON object. Do NOT use markdown code fences (no ```json
   "match_score": 0,
   "reasoning": ""
 }}
+
+For "role_category": "backend" = server-side / API / software engineer roles; "fullstack" = backend + frontend (e.g. React); "data_engineer" = ETL, data pipelines, integrations, database engineering; "erp_integration" = ERP / WMS / business systems development; "ai_engineer" = ML / LLM / AI application engineering; "data_analyst" and "data_scientist" = analytics / modeling roles; "other" = anything else (sales, hardware, non-technical, unrelated engineering).
+
+For "technologies_found": list ONLY the technologies required or mentioned in the offer that ALSO appear in the candidate's CV (e.g. ".NET", "SQL Server", "Python", "React.js", "Java", "AWS", "REST APIs"). Do not list technologies the candidate lacks.
 
 For "education_match": set true if the offer explicitly requires, prefers, or is compatible with a Computer Science / Computer Engineering / IT Engineering degree (or doesn't specify a field at all, in which case use "unknown"). Set false only if the offer explicitly requires an unrelated, incompatible degree field.
 

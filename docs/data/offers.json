@@ -1,177 +1,37 @@
 {
-  "generated_at": "2026-12-01T06:41:14.221027",
+  "generated_at": "2026-12-02T07:23:34.593800",
   "threshold": 50,
   "top_offers": [],
   "today_all": [
     {
-      "company": "42dot",
-      "title": "Reinforcement Learning Engineer (Autonomous Driving)",
-      "link": "https://jooble.org/jdp/4532580321680377643",
-      "source": "Jooble",
-      "match_score": 45,
-      "visa_likelihood": 1,
-      "role_category": "ai_engineer",
-      "reasoning": "The role is a Reinforcement Learning Engineer for autonomous driving, categorized as ai_engineer. The candidate has 2+ years of software development experience with demonstrated ML capability (portfolio projects in forecasting, gradient boosting, conformal prediction, scikit-learn, pandas). However, the offer requires specialized domain expertise in reinforcement learning, vision-language-action models, and autonomous driving systems—none of which are evident in the candidate's CV. The candidate's ML experience is primarily applied ML (time-series forecasting, regression, tabular data) rather than deep learning or RL. The job description is in Korean; English proficiency requirement is not stated, creating uncertainty about working language. The candidate is already in Seoul and eligible for E-7 sponsorship, which is favorable. Education match is strong (Computer Engineering degree). Overall, while the candidate has foundational ML and Python skills, the specialized RL and autonomous driving domain knowledge gap is significant, and lack of deep learning / computer vision experience in the portfolio makes this a weak match despite geographic and visa advantages."
-    },
-    {
-      "company": "42dot",
-      "title": "Backend Engineer (Open Platform Engineering)",
-      "link": "https://jooble.org/jdp/-2655273435402452789",
-      "source": "Jooble",
-      "match_score": 35,
-      "visa_likelihood": 0,
-      "role_category": "backend",
-      "reasoning": "The role is a Backend Engineer at 42dot focused on Open Platform Engineering, API Gateway, service integration, authentication/authorization, and API governance. Strong thematic alignment with the candidate's experience in RBAC, audit logging, security, microservices, REST APIs, and system integration across .NET, SQL Server, and cloud platforms. However, the job description is incomplete (truncated mid-sentence) and provided entirely in Korean with minimal English context, making it impossible to verify: specific tech stack (no mention of .NET, Python, Java, SQL Server, or cloud services); required seniority level; English as working language; Korean language requirements; and E-7 visa sponsorship eligibility. The candidate's conversational Korean and lack of business-level proficiency is a risk if Korean is required. No salary, benefits, or sponsorship terms are stated. 42dot is a South Korean autonomous driving company; foreigner-friendly signal is weak without explicit confirmation. The candidate's 2+ years backend experience, security expertise, and microservices knowledge are relevant, but the incomplete listing and language barrier prevent a higher match confidence."
-    },
-    {
-      "company": "42dot",
-      "title": "Software Engineer (AD Framework)",
-      "link": "https://jooble.org/jdp/4531221575775191591",
-      "source": "Jooble",
-      "match_score": 35,
-      "visa_likelihood": 0,
-      "role_category": "backend",
-      "reasoning": "The job description is incomplete and mostly in Korean. The visible English portion ('About The Team & Mission', 'AD Framework Software Engineer', 'Autonomous Driving System', 'Middleware Framework', 'real-time communication', 'execution framework', 'data management', 'common libraries', 'Automotive Grade Software') indicates a backend/systems role in autonomous driving middleware. The candidate's core strengths (backend .NET/Python, real-time systems, data management, security, reliability patterns) align with the inferred requirements. However, without the full job description, it is impossible to assess: specific technology stack (C++? ROS? AUTOSAR?), required experience level, English/Korean working language policy, visa sponsorship stance, or education requirements. The candidate is physically based in Seoul and requires E-7 sponsorship, which 42dot (a major South Korean autonomous driving company) may support, but this is not stated. The low match score reflects critical missing information; a full description is essential for accurate evaluation."
-    },
-    {
-      "company": "42dot",
-      "title": "Senior Technical Account Manager (TAM)",
-      "link": "https://jooble.org/jdp/3916979510505842278",
-      "source": "Jooble",
-      "match_score": 35,
-      "visa_likelihood": 1,
-      "role_category": "other",
-      "reasoning": "This is a Senior Technical Account Manager / Solutions Engineer / Developer Support role requiring 7+ years of experience. The candidate has 2 years of professional experience (falls short by ~5 years). While the role is technical and mentions Python, Java, REST APIs, and technical documentation—all relevant to Javier's background—the seniority mismatch is severe. The role appears to be pre-sales/customer success/technical support focused rather than backend development or core engineering (the candidate's primary target). The offer is in Korean with no English language guarantee stated, creating communication uncertainty. The role does not explicitly mention visa sponsorship or foreigner-friendly policies. Education match is good (Computer Engineering). Overall, this is a poor fit: too senior a title for the candidate's level, misaligned role (TAM/support vs. developer), and missing foreigner/language signals."
-    },
-    {
-      "company": "42dot",
-      "title": "Senior Backend Engineer (Gateway/IAM)",
-      "link": "https://jooble.org/jdp/2206450105514637184",
-      "source": "Jooble",
-      "match_score": 35,
-      "visa_likelihood": 0,
-      "role_category": "backend",
-      "reasoning": "The job description is incomplete and mostly in Korean with no English translation or working-language specification provided. The title 'Senior Backend Engineer (Gateway/IAM)' matches the candidate's backend preference and aligns with their strong security/RBAC/SSO experience from PaynoPain and STN CERÁMICA. The candidate has direct IAM/SSO (AWS Cognito, Active Directory, RBAC, audit logging) and backend (.NET, Python, Java, REST APIs, microservices) expertise, and holds a compatible Computer Engineering degree. However, the truncated job description makes it impossible to identify: specific technology stack (Java? Go? Python? .NET?), required languages (English proficiency unclear; Korean requirement unknown), or visa sponsorship policy. The candidate requires E-7 sponsorship and is based in Seoul. Without visibility into whether 42dot sponsors foreigners or requires business-level Korean, and without the full tech stack details, the match score reflects significant uncertainty despite role-category and security-domain alignment."
-    },
-    {
       "company": "Coupang",
-      "title": "Senior Staff, Security Engineer",
-      "link": "https://jooble.org/jdp/-5961399995894543398",
+      "title": "Senior Staff Security Engineer, Mobile Security (Digital Trust)",
+      "link": "https://jooble.org/jdp/-6088000187324675680",
       "source": "Jooble",
-      "match_score": 35,
-      "visa_likelihood": 1,
+      "match_score": 36,
+      "visa_likelihood": 65,
       "role_category": "other",
-      "reasoning": "Role category mismatch: This is a Security Engineer position focused on enterprise directory services (AD, Entra, IAM), not backend development, full-stack, data engineering, or ERP systems—Javier's target roles. While Javier has Python and Java skills and AD/RBAC experience from his ERP role, he lacks specialized security engineering expertise, identity platform experience (Entra/Entra ID), and IAM-specific background. Seniority is 'Senior Staff,' well above Javier's 2 years of experience (mid-level). The candidate's ERP/WMS and backend focus do not align with security modernization and enterprise directory services. Positive signals: Coupang is a large, foreigner-friendly Seoul company likely open to E-7 sponsorship; English-language posting; AD/RBAC overlap. This is a significant role mismatch and would require a career pivot into security."
+      "reasoning": "Role is Senior Staff Security Engineer focused on mobile application security (iOS/Android). Candidate is a 2+ year Backend/Full-Stack Software Developer with ERP/WMS systems expertise, not a mobile security engineer or security-focused role. Zero overlap in required security specialization (threat modeling, mobile security architecture, secure coding reviews, API security hardening). While candidate has strong software engineering fundamentals (.NET, Java, Python, React), authentication/RBAC background, and AWS/security concepts (SHA-256, SSO, audit logging), this is a senior staff security leadership role requiring mobile OS knowledge, security vulnerability research, and years of dedicated security engineering — not a backend or full-stack developer transition. Candidate's portfolio and experience target backend/data engineering/AI, not mobile or security. Located in Seoul with visa sponsorship need met by Coupang (foreigner-friendly, E-7 eligible). Education match (Computer Engineering). English is working language. Poor technical fit: candidate lacks mobile development (iOS/Android), security specialization, and security-focused leadership experience. Would require significant career pivot."
     },
     {
       "company": "42dot",
-      "title": "Senior DevOps Engineer (CI/CD Pipeline)",
-      "link": "https://jooble.org/jdp/-1752767135413084983",
-      "source": "Jooble",
-      "match_score": 30,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a Senior DevOps Engineer role focused on CI/CD pipeline architecture for embedded software development—fundamentally different from the candidate's target roles (backend developer, full-stack, data engineer, ERP/WMS systems, AI/LLM). The candidate has GitHub Actions CI/CD experience and Linux knowledge, but lacks the specialized DevOps, infrastructure automation, containerization, and embedded systems expertise the role demands. The job description is in Korean, with no explicit English-working-language guarantee, making language a risk for a conversational-only Korean speaker. While 42dot is likely a foreigner-friendly tech company and visa sponsorship is probable, the role is a poor fit for the candidate's skills, experience trajectory, and stated preferences. Match score reflects minimal overlap and significant skill gaps."
-    },
-    {
-      "company": "42dot",
-      "title": "SW Test Engineer (편의)",
-      "link": "https://jooble.org/jdp/-8898871635619293168",
-      "source": "Jooble",
-      "match_score": 30,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a **SW Test Engineer** role at 42dot (automotive/mobility tech company), fundamentally a **QA/testing role**, not a backend/full-stack/data/ERP/AI role that the candidate targets. The job description is in Korean with no English translation provided, raising a language barrier concern—the candidate speaks conversational Korean, not business-level. The role emphasizes embedded systems testing (C/C++, Rust), HIL/SIL automation, A-SPICE/ISO 26262 compliance, and vehicle validation—domains the candidate has no demonstrated experience in. The candidate's strengths (ERP/WMS systems, .NET, SQL Server, React.js, Python data pipelines, LLM integration) are orthogonal to this embedded automotive QA position. Only Python and AWS appear on both CV and job description, but neither is core to this test engineering role. The candidate's 2+ years of backend/systems development experience and CS degree are a weak match for a specialized automotive test automation position. The company is likely to hire a candidate with C/C++ automotive/embedded testing background. No explicit visa sponsorship mention, though 42dot is a major Korean tech company that may sponsor. **Poor fit for the candidate's career trajectory.**"
-    },
-    {
-      "company": "42dot",
-      "title": "IVI OS Engineer (Camera System)",
-      "link": "https://jooble.org/jdp/-6840800793923058965",
+      "title": "Android Engineer (3D Graphics)",
+      "link": "https://jooble.org/jdp/-3017557110503906439",
       "source": "Jooble",
       "match_score": 25,
       "visa_likelihood": 0,
       "role_category": "other",
-      "reasoning": "This is an embedded systems / automotive camera engineering role requiring deep expertise in Android HAL, camera drivers, and low-level hardware abstraction—a domain orthogonal to the candidate's core strengths in .NET backend, SQL Server, Python data engineering, and React.js. The candidate has no demonstrable experience with Android, C/C++, Camera HAL, EVS HAL, or automotive embedded systems. The job description is written in Korean and targets Korean-speaking engineers; the candidate speaks conversational Korean only and is not business-fluent, creating a significant barrier in a hardware-focused role requiring precise technical communication. While the candidate is based in Seoul and E-7-eligible, and holds a compatible Computer Engineering degree, the technical mismatch (embedded/hardware vs. backend/data) and language requirement substantially reduce fit. The candidate's Linux and general engineering foundation provide minimal offset. Not recommended."
+      "reasoning": "This is a specialized Android 3D Graphics engineer role for automotive IVI systems, fundamentally misaligned with the candidate's core profile. The candidate is a backend/.NET/Python/SQL server developer with ERP/WMS and data pipeline expertise; this role demands Android native development, 3D graphics (OpenGL/Vulkan), and automotive middleware—skill domains the candidate has not demonstrated. The job description is entirely in Korean with no English version provided, signaling Korean business fluency is essential but the candidate is only conversational. While the candidate has Java experience and a Computer Engineering degree (compatible), the absence of Android, graphics, or automotive domain experience results in a poor fit. The candidate requires E-7 visa sponsorship; 42dot is a large Korean autonomous vehicle company likely capable of sponsorship, but the technical mismatch is severe. Recommend decline; this role is a poor use of the candidate's backend/ML/ERP strengths."
     },
     {
-      "company": "42dot",
-      "title": "Senior Service Architect (Playground / Developer Platform)",
-      "link": "https://jooble.org/jdp/-5968125986030252414",
+      "company": "Coupang Internal",
+      "title": "Staff, Security Architect [L6] (Cloud, Infra and Platforms Security Architecture)",
+      "link": "https://jooble.org/jdp/-3421855845996966348",
       "source": "Jooble",
       "match_score": 20,
       "visa_likelihood": 0,
       "role_category": "other",
-      "reasoning": "Role is titled 'Senior Service Architect' for a Developer Platform / Playground product at an automotive SDV company. The offer emphasizes platform architecture, API design, developer journey, and cross-functional stakeholder collaboration — a strategic, senior product engineering role rather than hands-on backend development. Candidate's experience is primarily individual-contributor backend/data engineering (ERP systems, ETL, Python, .NET, SQL Server), not platform architecture or automotive. The job description is in Korean with no explicit mention of English as the working language or Korean proficiency requirement, creating ambiguity. While the candidate is based in Seoul and eligible for E-7 sponsorship, the role is a poor domain fit (automotive SDV vs. ERP/WMS), seniority mismatch (senior architect vs. 2-year IC developer), and lack of platform/developer-experience background. No technologies from the candidate's CV are explicitly mentioned in the truncated offer. Visa sponsorship likelihood is modest given foreigner-friendly signals in Korean tech but no explicit mention in this posting."
-    },
-    {
-      "company": "42dot",
-      "title": "Product Planning Team Lead",
-      "link": "https://jooble.org/jdp/4015072187307950643",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a Product Planning Team Lead role in Korean language (description written in Korean), requiring business-level Korean fluency and product strategy/business acumen—not a technical engineering position. The candidate is a Software Developer with 2+ years backend/data engineering experience, targeting technical roles (backend, fullstack, data engineering, ERP/WMS, AI). The role requires team leadership, OEM liaison, product roadmap definition, pricing/business model strategy, and market expansion—all business/product management functions with no mention of software development, coding, or technical implementation. The candidate's technical skills (VB.NET, Python, React, SQL Server, ML, LLM) are not relevant to this product planning leadership role. Korean requirement is business-level (product strategy requires negotiation with Korean OEMs), but the candidate only has conversational Korean and is still preparing for TOPIK. The seniority level (Team Lead) aligns with the candidate's experience length, but the role category is fundamentally misaligned. E-7 visa sponsorship is possible (high-skill foreigners in Korea can qualify), but there is no explicit signal of foreigner-friendliness in the job description."
-    },
-    {
-      "company": "42dot",
-      "title": "OEM Business Team Lead",
-      "link": "https://jooble.org/jdp/-6508469381884345293",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 1,
-      "role_category": "other",
-      "reasoning": "Critical misalignment: This is a Business Development / OEM Strategy Team Lead role (non-technical, sales/partnership focused), not a software engineering or technical role. Candidate targets backend, full-stack, data engineering, ERP systems, and AI development—none of which match a business development leadership position. The role requires business Korean (not conversational) and strategic partnership management, which are outside the candidate's technical background. The job description is primarily in Korean with no mention of technical skills, coding, or software development responsibilities. While the candidate is based in Seoul and E-7 sponsorship is typically available for high-skilled technical roles, this business development role does not align with the candidate's technical profile, skills, or career objectives."
-    },
-    {
-      "company": "42dot",
-      "title": "Senior Technical Program Manager (Security)",
-      "link": "https://jooble.org/jdp/-2365896510277708322",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a Senior Technical Program Manager role focused on automotive security (SDV/ECU) and cross-functional stakeholder coordination—fundamentally a program management and hardware security engineering role. The candidate is a software developer (2+ years) with backend, full-stack, data engineering, and AI skills, NOT a program manager or automotive security specialist. The role requires deep embedded systems, ECU (Electronic Control Unit), and vehicle-level security expertise, which are entirely absent from the candidate's CV. No programming languages, frameworks, or development technologies from the offer match the candidate's skills. The job description is in Korean with no explicit English-language working guarantee, and the candidate's Korean is only conversational. The candidate's Computer Engineering degree matches the education expectation, and E-7 visa sponsorship is likely available for a senior automotive role in Korea, but the fundamental role category mismatch (manager/automotive security vs. software developer) and lack of any relevant technical domain expertise make this a poor fit. Recommendation: Do not pursue."
-    },
-    {
-      "company": "42dot",
-      "title": "Technical Program Manager (Software)",
-      "link": "https://jooble.org/jdp/-7476449866139426456",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "The job posting is incomplete and contains only a brief Korean-language description of the PMO's mission (SDV platform management, cross-team coordination). No specific technical skills, technologies, seniority level, language requirements, education requirements, or salary information are provided in the visible excerpt. The role title 'Technical Program Manager (Software)' suggests a management/program coordination position rather than a hands-on software development role. This is a significant mismatch with the candidate's stated preference for backend development (.NET, Python, Java, SQL Server), full-stack (React.js), data engineering, ERP/WMS systems, or AI/LLM development. The candidate's strengths in direct software engineering are unlikely to be utilized in a TPM role. Without the full job description, visa sponsorship and other critical details remain unknown. Recommendation: Request the complete English job description before proceeding."
-    },
-    {
-      "company": "42dot",
-      "title": "SDV Vehicle Connect Software Engineer (C++ / Rust)",
-      "link": "https://jooble.org/jdp/5859700506091876161",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "Critical mismatch: The role requires C++ and Rust for embedded vehicle software (SDV/automotive domain), neither of which the candidate possesses. Candidate's stack is .NET, VB.NET, Python, Java, React.js—none of which transfer directly to systems programming. The role is automotive/embedded systems engineering, not backend web development, data engineering, or ERP integration where the candidate has demonstrated expertise. The job posting is entirely in Korean with no English version provided, creating a language barrier for a conversational-level Korean speaker without business proficiency. While 42dot is a South Korean company likely to sponsor E-7 visas and the candidate is already in Seoul, the technical skill gap is insurmountable—this is a specialized embedded systems role requiring deep C++/Rust expertise that the candidate lacks. Education match is positive (Computer Engineering degree), but insufficient to overcome the core technical incompatibility."
-    },
-    {
-      "company": "42dot",
-      "title": "Corporate Strategy Team Lead",
-      "link": "https://jooble.org/jdp/1117828764889372884",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a Corporate Strategy Team Lead role, not a software development, data engineering, or technical position. The job description (in Korean) focuses on corporate strategy, industry analysis (Software-Defined Vehicle, mobility, autonomous driving), team leadership, executive reporting, and long-term business strategy—none of which align with the candidate's target roles (backend developer, full-stack engineer, data engineer, ERP/WMS systems developer, or AI/LLM engineer). The role requires business-level Korean fluency and strategic/managerial expertise, not software engineering. The candidate has 2+ years of technical development experience but zero stated strategy consulting, business analysis, or executive leadership experience. This is a categorical mismatch with candidate preferences and core competencies."
-    },
-    {
-      "company": "Solplanet",
-      "title": "Technical Support and Service Engineer",
-      "link": "https://jooble.org/jdp/5406403201925387347",
-      "source": "Jooble",
-      "match_score": 10,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a hardware/field service engineering role for solar inverter technical support and installation—completely outside the candidate's software development, backend, full-stack, data engineering, and AI specialization. The job requires domestic certification, field installation work, on-site troubleshooting, and technical manual writing for power conversion equipment. It has no overlap with the candidate's .NET, SQL Server, Python, React.js, or ML stack. The job is conducted primarily in Korean (all responsibilities listed in Korean; no English signal), requires business-level Korean proficiency for customer and partner interaction, and offers no visa sponsorship signal. The candidate's Computer Engineering degree is in software, not electrical/power systems. The candidate is overqualified as a software engineer but completely misaligned with hardware service delivery. Match score reflects critical misalignment on role type, required expertise, language, and lack of sponsorship clarity."
+      "reasoning": "The job posting is severely incomplete. It only contains a header (Staff, Security Architect [L6] – Cloud, Infra and Platforms Security Architecture), company introduction boilerplate, and instructions to apply via an internal transfer form with a Coupang email address. No job description, requirements, responsibilities, or technical details are provided. The role appears to be an internal Coupang position for current employees only (requires Coupang email). Candidate is not a Coupang employee and has no security architecture or infrastructure/platform security background; their expertise is backend/ERP/data engineering. The seniority level (L6, 'Staff') is far above the candidate's 2 years of professional experience. Without a full description, no meaningful match assessment is possible. Recommendation: This posting is not actionable for an external candidate."
     }
   ]
 }

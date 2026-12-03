@@ -1,37 +1,17 @@
 {
-  "generated_at": "2026-12-02T07:23:34.593800",
+  "generated_at": "2026-12-03T12:08:55.396766",
   "threshold": 50,
   "top_offers": [],
   "today_all": [
     {
-      "company": "Coupang",
-      "title": "Senior Staff Security Engineer, Mobile Security (Digital Trust)",
-      "link": "https://jooble.org/jdp/-6088000187324675680",
-      "source": "Jooble",
-      "match_score": 36,
-      "visa_likelihood": 65,
-      "role_category": "other",
-      "reasoning": "Role is Senior Staff Security Engineer focused on mobile application security (iOS/Android). Candidate is a 2+ year Backend/Full-Stack Software Developer with ERP/WMS systems expertise, not a mobile security engineer or security-focused role. Zero overlap in required security specialization (threat modeling, mobile security architecture, secure coding reviews, API security hardening). While candidate has strong software engineering fundamentals (.NET, Java, Python, React), authentication/RBAC background, and AWS/security concepts (SHA-256, SSO, audit logging), this is a senior staff security leadership role requiring mobile OS knowledge, security vulnerability research, and years of dedicated security engineering — not a backend or full-stack developer transition. Candidate's portfolio and experience target backend/data engineering/AI, not mobile or security. Located in Seoul with visa sponsorship need met by Coupang (foreigner-friendly, E-7 eligible). Education match (Computer Engineering). English is working language. Poor technical fit: candidate lacks mobile development (iOS/Android), security specialization, and security-focused leadership experience. Would require significant career pivot."
-    },
-    {
-      "company": "42dot",
-      "title": "Android Engineer (3D Graphics)",
-      "link": "https://jooble.org/jdp/-3017557110503906439",
-      "source": "Jooble",
-      "match_score": 25,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a specialized Android 3D Graphics engineer role for automotive IVI systems, fundamentally misaligned with the candidate's core profile. The candidate is a backend/.NET/Python/SQL server developer with ERP/WMS and data pipeline expertise; this role demands Android native development, 3D graphics (OpenGL/Vulkan), and automotive middleware—skill domains the candidate has not demonstrated. The job description is entirely in Korean with no English version provided, signaling Korean business fluency is essential but the candidate is only conversational. While the candidate has Java experience and a Computer Engineering degree (compatible), the absence of Android, graphics, or automotive domain experience results in a poor fit. The candidate requires E-7 visa sponsorship; 42dot is a large Korean autonomous vehicle company likely capable of sponsorship, but the technical mismatch is severe. Recommend decline; this role is a poor use of the candidate's backend/ML/ERP strengths."
-    },
-    {
       "company": "Coupang Internal",
-      "title": "Staff, Security Architect [L6] (Cloud, Infra and Platforms Security Architecture)",
-      "link": "https://jooble.org/jdp/-3421855845996966348",
+      "title": "Senior Staff Security Engineer, Mobile Security (Digital Trust)",
+      "link": "https://jooble.org/jdp/-934728819967829587",
       "source": "Jooble",
       "match_score": 20,
       "visa_likelihood": 0,
       "role_category": "other",
-      "reasoning": "The job posting is severely incomplete. It only contains a header (Staff, Security Architect [L6] – Cloud, Infra and Platforms Security Architecture), company introduction boilerplate, and instructions to apply via an internal transfer form with a Coupang email address. No job description, requirements, responsibilities, or technical details are provided. The role appears to be an internal Coupang position for current employees only (requires Coupang email). Candidate is not a Coupang employee and has no security architecture or infrastructure/platform security background; their expertise is backend/ERP/data engineering. The seniority level (L6, 'Staff') is far above the candidate's 2 years of professional experience. Without a full description, no meaningful match assessment is possible. Recommendation: This posting is not actionable for an external candidate."
+      "reasoning": "This is a Senior Staff Security Engineer role focused on mobile application security and digital trust — a specialization outside the candidate's primary target areas (backend .NET/Python, full-stack, data engineering, ERP/WMS, and AI/LLM). The candidate has 2+ years of software development experience with security skills (RBAC, audit logging, SHA-256 hashing, SSO, Active Directory), but no demonstrated mobile security expertise, production mobile development, or security-first engineering background. The role requires senior-level security architecture and influencing senior leaders — the candidate is mid-level as a Software Developer. No technologies from the candidate's CV (backend frameworks, SQL Server, Python, React) are mentioned in the offer. The role is in South Korea (location match, E-7 visa sponsorship likely available), and English is the working language. However, the skill mismatch is severe: mobile security is a distinct specialization requiring dedicated expertise, threat modeling, and mobile-specific attack surface knowledge not evidenced in the CV. Education match is strong (Computer Engineering degree). Overall, this is a poor fit despite location and visa compatibility."
     }
   ]
 }

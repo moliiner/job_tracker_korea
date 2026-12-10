@@ -1,37 +1,28 @@
 {
-  "generated_at": "2026-12-08T21:39:14.951303",
+  "generated_at": "2026-12-10T00:27:18.868192",
   "threshold": 50,
-  "top_offers": [],
+  "top_offers": [
+    {
+      "company": "42dot",
+      "title": "Senior ML Engineer (AI Data)",
+      "link": "https://jooble.org/jdp/-1310429018600973431",
+      "source": "Jooble",
+      "match_score": 55,
+      "visa_likelihood": 1,
+      "role_category": "ai_engineer",
+      "reasoning": "Role requires 7+ years in AI/ML systems and data engineering; candidate has 2+ years professional experience, falling significantly short of seniority requirement. Strong technical overlap in Python, ML, data pipelines, and software architecture. Education matches (Computer Engineering degree). Critical gap: role is Senior ML Engineer targeting autonomous driving data infrastructure—requires deep ML systems expertise, distributed processing, and likely domain knowledge in autonomous systems that candidate's portfolio (Seoul air quality, job tracker, rental pricing) does not demonstrate. Candidate's strength is backend/full-stack with ML-adjacent skills; this role prioritizes ML/AI as primary discipline. Korean language requirement unknown but likely needed given Korean job description; candidate is conversational only. E-7 visa sponsorship typical for tech roles in Korea but not guaranteed. No explicit English fluency statement or foreigner-friendly signal in Korean-language posting. Match score reflects junior-to-mid level experience against senior requirement, partial tech overlap, and unclear communication/language fit."
+    }
+  ],
   "today_all": [
     {
       "company": "42dot",
-      "title": "IVI OS Engineer (Platform Security)",
-      "link": "https://jooble.org/jdp/-1627348565963440203",
+      "title": "Senior ML Engineer (AI Data)",
+      "link": "https://jooble.org/jdp/-1310429018600973431",
       "source": "Jooble",
-      "match_score": 30,
+      "match_score": 55,
       "visa_likelihood": 1,
-      "role_category": "other",
-      "reasoning": "This is an embedded systems / automotive security engineering role requiring Android / AAOS / HAL expertise, cryptography, C++ and deep Linux kernel knowledge—a domain outside Javier's core strengths. His background is enterprise backend (.NET, SQL Server, Python), fintech microservices (Java/REST), and data engineering; he has no demonstrated experience with Android, automotive OS, or platform-level security engineering. The job description is in Korean and requires business-level Korean; Javier is conversational only. While 42dot is a reputable Korean tech company likely capable of E-7 sponsorship and his Computer Engineering degree is compatible, the technical mismatch is severe. Only Java and Linux appear in both CV and job description, but are not central to either his experience or the role's requirements. Visa sponsorship is moderately likely given 42dot's scale, but language and domain expertise gaps make this a poor fit."
-    },
-    {
-      "company": "42dot",
-      "title": "IVI OS Engineer (System Framework)",
-      "link": "https://jooble.org/jdp/872840232072300449",
-      "source": "Jooble",
-      "match_score": 25,
-      "visa_likelihood": 1,
-      "role_category": "other",
-      "reasoning": "The IVI OS Engineer (System Framework) role is a hardware/embedded systems position focused on Android Automotive OS, HAL, and native system services — a fundamentally different domain from the candidate's core strengths (backend .NET/Python, ERP/WMS, data pipelines, LLM integration). While the candidate has strong software engineering fundamentals and Linux exposure, there is minimal overlap in required technologies (C++, Android AOSP, HAL, device drivers, real-time systems). The job description is in Korean, indicating business-level Korean is required; the candidate has only conversational Korean and is still preparing for TOPIK. The role does not explicitly signal foreigner-friendly hiring or visa sponsorship. 42dot is a reputable automotive tech company likely to sponsor E-7 visas, but the technical mismatch is severe. The candidate's experience in backend integration, security, and system design is transferable to embedded contexts, but the learning curve would be steep and outside their stated career direction (backend .NET/Python, ERP/WMS, data engineering, AI/LLM). Not recommended as a strong fit."
-    },
-    {
-      "company": "42dot",
-      "title": "Senior Business Development Manager (Data Business)",
-      "link": "https://jooble.org/jdp/4871982491161782830",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 1,
-      "role_category": "other",
-      "reasoning": "This is a Senior Business Development Manager role, not a software engineering or technical role. The candidate is a Software Developer with 2+ years backend/data experience; this position requires business development, sales, and account management skills focused on fleet data commercialization. While the candidate has strong technical data platform knowledge and is based in Seoul (eliminating relocation friction), the role demands senior-level business acumen, enterprise sales experience, and fluent Korean for customer-facing negotiations with domestic and global clients—none of which are evidenced in the CV. The candidate's conversational Korean and lack of business development background make this a poor fit. The job description is entirely in Korean, suggesting Korean business fluency is mandatory. The candidate should pursue technical roles (Backend Developer, Data Engineer, ML Engineer) instead, where their .NET, Python, SQL Server, and ML expertise would be directly applicable and valued."
+      "role_category": "ai_engineer",
+      "reasoning": "Role requires 7+ years in AI/ML systems and data engineering; candidate has 2+ years professional experience, falling significantly short of seniority requirement. Strong technical overlap in Python, ML, data pipelines, and software architecture. Education matches (Computer Engineering degree). Critical gap: role is Senior ML Engineer targeting autonomous driving data infrastructure—requires deep ML systems expertise, distributed processing, and likely domain knowledge in autonomous systems that candidate's portfolio (Seoul air quality, job tracker, rental pricing) does not demonstrate. Candidate's strength is backend/full-stack with ML-adjacent skills; this role prioritizes ML/AI as primary discipline. Korean language requirement unknown but likely needed given Korean job description; candidate is conversational only. E-7 visa sponsorship typical for tech roles in Korea but not guaranteed. No explicit English fluency statement or foreigner-friendly signal in Korean-language posting. Match score reflects junior-to-mid level experience against senior requirement, partial tech overlap, and unclear communication/language fit."
     }
   ]
 }

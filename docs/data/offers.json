@@ -1,6 +1,17 @@
 {
-  "generated_at": "2026-12-12T02:57:54.990975",
+  "generated_at": "2026-12-13T01:40:08.230208",
   "threshold": 50,
   "top_offers": [],
-  "today_all": []
+  "today_all": [
+    {
+      "company": "42dot",
+      "title": "Technical Quality Manager",
+      "link": "https://jooble.org/jdp/-1048242862227439175",
+      "source": "Jooble",
+      "match_score": 20,
+      "visa_likelihood": 0,
+      "role_category": "other",
+      "reasoning": "The job description provided is incomplete and mostly in Korean with minimal English context. Only fragments are visible: 'Software Defined Vehicle (SDV)', 'Pleos Playground', 'Operation Team', 'Quality', 'Product, Engineering, Operations'. The role title is 'Technical Quality Manager', which is a quality assurance / management position, not a software engineering, backend, full-stack, data engineering, ERP/WMS, or AI engineering role. This falls outside the candidate's primary target roles (backend, full-stack, data engineer, ERP/WMS, AI/LLM developer). No specific technologies, language requirements, seniority level, visa sponsorship details, or education requirements are visible in the provided excerpt. The candidate's strengths (backend .NET/Python development, SQL Server, ERP/WMS systems, ML/LLM, React.js) do not align with a quality management position. Without a complete job description, a confident match assessment is impossible, but the role category mismatch is a significant red flag."
+    }
+  ]
 }

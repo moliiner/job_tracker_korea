@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-13T01:40:08.230208",
+  "generated_at": "2026-12-14T01:28:01.344916",
   "threshold": 50,
   "top_offers": [],
   "today_all": [
     {
       "company": "42dot",
-      "title": "Technical Quality Manager",
-      "link": "https://jooble.org/jdp/-1048242862227439175",
+      "title": "SLAM & 3D Reconstruction Engineer (Autonomous Driving)",
+      "link": "https://jooble.org/jdp/2721474532862495602",
       "source": "Jooble",
-      "match_score": 20,
+      "match_score": 30,
       "visa_likelihood": 0,
       "role_category": "other",
-      "reasoning": "The job description provided is incomplete and mostly in Korean with minimal English context. Only fragments are visible: 'Software Defined Vehicle (SDV)', 'Pleos Playground', 'Operation Team', 'Quality', 'Product, Engineering, Operations'. The role title is 'Technical Quality Manager', which is a quality assurance / management position, not a software engineering, backend, full-stack, data engineering, ERP/WMS, or AI engineering role. This falls outside the candidate's primary target roles (backend, full-stack, data engineer, ERP/WMS, AI/LLM developer). No specific technologies, language requirements, seniority level, visa sponsorship details, or education requirements are visible in the provided excerpt. The candidate's strengths (backend .NET/Python development, SQL Server, ERP/WMS systems, ML/LLM, React.js) do not align with a quality management position. Without a complete job description, a confident match assessment is impossible, but the role category mismatch is a significant red flag."
+      "reasoning": "This is an autonomous driving / computer vision engineering role (SLAM & 3D Reconstruction), which is fundamentally misaligned with the candidate's backend/full-stack/data engineering profile. The candidate has Python and Linux experience, but lacks the core required skills: C++ (not mentioned in CV), computer vision, SLAM, 3D geometry, and robotics domain knowledge. The offer appears to be in Korean with no explicit English-working-language statement, creating language uncertainty. While the candidate is based in Seoul and E-7 sponsorship is typically available for specialized technical roles in Korea, 42dot is a well-funded autonomous driving company that may have stringent technical fit requirements. The candidate's strengths (ERP/WMS systems, .NET backend, SQL, data pipelines, LLM integration) are orthogonal to this role's needs. No salary, visa sponsorship commitment, or working-language clarity is stated. Education match is positive (Computer Engineering degree), but technical skill gap is very large."
     }
   ]
 }

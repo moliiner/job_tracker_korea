@@ -1,27 +1,6 @@
 {
-  "generated_at": "2026-12-16T04:36:48.462982",
+  "generated_at": "2026-12-16T19:43:49.900580",
   "threshold": 50,
   "top_offers": [],
-  "today_all": [
-    {
-      "company": "42dot",
-      "title": "Security Engineer (차량 보안)",
-      "link": "https://jooble.org/jdp/1537991313356669481",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a Security Engineer role for automotive/vehicle systems (SDV), not a software backend, full-stack, data, ERP, or AI role. The job description is in Korean and focuses on security architecture, requirements definition, design evaluation, and validation — areas not covered in the candidate's CV. The candidate has security best practices (RBAC, audit logging, SHA-256 hashing, SSO) but no demonstrated automotive, embedded systems, or dedicated security engineering experience. The role requires business-level Korean; the candidate only has conversational Korean. No technologies from the candidate's CV are mentioned in the offer. While the candidate holds a compatible Computer Engineering degree and visa sponsorship is plausible at a Korean company, the role is fundamentally misaligned with their target roles (backend, full-stack, data engineering, ERP/WMS, AI). Low match score reflects significant skill and domain gap."
-    },
-    {
-      "company": "42dot",
-      "title": "Product Manager(Mobility Data Platform)",
-      "link": "https://jooble.org/jdp/-4211292906271982310",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a Product Manager role for a Mobility Data Platform, not a software engineer or data engineer position. The job explicitly states it does NOT require direct ML model development or backend implementation—it requires product management skills, stakeholder alignment, and the ability to translate business requirements into data/AI system architecture. The candidate's background is as a Software Developer with 2+ years of hands-on backend/data engineering work, not product management experience. The job posting is entirely in Korean with no mention of English as a working language, requiring business-level Korean proficiency, which the candidate does not possess (conversational only, TOPIK in preparation). While the candidate has exposure to data platforms and ML systems through portfolio projects, there is no evidence of product management, cross-functional leadership, or domain translation experience. The role is a significant career pivot from the candidate's stated preferences (backend, fullstack, data engineering, ERP/WMS systems, AI development) and does not align with their technical developer trajectory. Visa sponsorship likelihood is moderate (42dot is a major Korean company likely capable of E-7 sponsorship), but the fundamental role mismatch and language barrier are critical blockers."
-    }
-  ]
+  "today_all": []
 }

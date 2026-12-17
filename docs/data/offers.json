@@ -1,6 +1,27 @@
 {
-  "generated_at": "2026-12-16T19:43:49.900580",
+  "generated_at": "2026-12-17T16:10:11.606616",
   "threshold": 50,
   "top_offers": [],
-  "today_all": []
+  "today_all": [
+    {
+      "company": "42dot",
+      "title": "SW Test Engineer (Cluster)",
+      "link": "https://jooble.org/jdp/-6647402579553604835",
+      "source": "Jooble",
+      "match_score": 20,
+      "visa_likelihood": 0,
+      "role_category": "other",
+      "reasoning": "The role is a SW Test Engineer for automotive cluster systems at Hyundai Group's 42dot—a hardware/automotive testing position, not a backend/software development role. The candidate's strengths in .NET, Python, SQL Server, React.js, and ERP/WMS systems have minimal overlap with automotive embedded systems testing, vehicle communication protocols (CAN bus), AUTOSAR, and cluster validation. The job description is in Korean and focuses on quality assurance and integration testing for automotive components, not backend development, full-stack development, data engineering, or ERP integration. The candidate's Computer Engineering degree is compatible, but the absence of automotive embedded systems, test automation frameworks, or vehicle diagnostics experience is a significant gap. The role is based in South Korea (visa sponsorship likely available through 42dot/Hyundai), but requires business-level Korean proficiency, which the candidate does not yet have (conversational + TOPIK in preparation). This is a poor fit with the candidate's target roles and core technical background. Match score reflects fundamental role mismatch despite geographical alignment."
+    },
+    {
+      "company": "42dot",
+      "title": "SW Test Engineer (App Market)",
+      "link": "https://jooble.org/jdp/708094557557183456",
+      "source": "Jooble",
+      "match_score": 20,
+      "visa_likelihood": 0,
+      "role_category": "other",
+      "reasoning": "This is a QA/Test Engineer role for automotive embedded systems (Android Automotive OS), not a backend, full-stack, data, ERP, or AI engineering role. It is entirely outside the candidate's target career path. The job description is written in Korean with minimal English context provided, strongly signaling a Korean-language working environment. The candidate's conversational Korean and lack of QA/automotive testing experience make this a poor fit. No overlap in technical skills (no .NET, SQL, Python, React, Java, or integration development experience relevant to automotive testing). While the candidate has a compatible CS degree and is already in Korea (reducing sponsorship burden), the fundamental role mismatch (QA vs. backend/full-stack development), language barrier, and absence of automotive/embedded systems or testing expertise result in a very low match score."
+    }
+  ]
 }

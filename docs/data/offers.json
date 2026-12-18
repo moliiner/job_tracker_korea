@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-17T16:10:11.606616",
+  "generated_at": "2026-12-18T15:59:58.299054",
   "threshold": 50,
   "top_offers": [],
   "today_all": [
     {
       "company": "42dot",
-      "title": "SW Test Engineer (Cluster)",
-      "link": "https://jooble.org/jdp/-6647402579553604835",
+      "title": "Senior AI Engineer (Agent Harness & Evals)",
+      "link": "https://jooble.org/jdp/-8616677991661271618",
       "source": "Jooble",
-      "match_score": 20,
+      "match_score": 35,
       "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "The role is a SW Test Engineer for automotive cluster systems at Hyundai Group's 42dot—a hardware/automotive testing position, not a backend/software development role. The candidate's strengths in .NET, Python, SQL Server, React.js, and ERP/WMS systems have minimal overlap with automotive embedded systems testing, vehicle communication protocols (CAN bus), AUTOSAR, and cluster validation. The job description is in Korean and focuses on quality assurance and integration testing for automotive components, not backend development, full-stack development, data engineering, or ERP integration. The candidate's Computer Engineering degree is compatible, but the absence of automotive embedded systems, test automation frameworks, or vehicle diagnostics experience is a significant gap. The role is based in South Korea (visa sponsorship likely available through 42dot/Hyundai), but requires business-level Korean proficiency, which the candidate does not yet have (conversational + TOPIK in preparation). This is a poor fit with the candidate's target roles and core technical background. Match score reflects fundamental role mismatch despite geographical alignment."
+      "role_category": "ai_engineer",
+      "reasoning": "The job posting is incomplete and truncated mid-description ('본 포지션은 Gleo AI의 Harness...'). Without the full role description, requirements, tech stack, seniority expectations, language requirements, or responsibilities, accurate matching is not possible. The title 'Senior AI Engineer (Agent Harness & Evals)' suggests a senior-level AI/LLM role at 42dot (Hyundai-affiliated autonomous vehicle company), which aligns with the candidate's LLM integration experience (Claude API, Streamlit, Python) and AI portfolio projects. However, the candidate's level (2+ years total experience, junior-mid tier) appears below 'Senior' expectation. The lack of job details prevents assessment of English proficiency requirements, Korean language needs, visa sponsorship willingness, specific tech stack match, and core responsibilities. The candidate's conversational Korean and E-7 visa requirement are relevant but cannot be evaluated without full job criteria."
     },
     {
       "company": "42dot",
-      "title": "SW Test Engineer (App Market)",
-      "link": "https://jooble.org/jdp/708094557557183456",
+      "title": "Senior Service Engineer (Backend / Frontend)",
+      "link": "https://jooble.org/jdp/7559329491871643931",
       "source": "Jooble",
-      "match_score": 20,
+      "match_score": 35,
       "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a QA/Test Engineer role for automotive embedded systems (Android Automotive OS), not a backend, full-stack, data, ERP, or AI engineering role. It is entirely outside the candidate's target career path. The job description is written in Korean with minimal English context provided, strongly signaling a Korean-language working environment. The candidate's conversational Korean and lack of QA/automotive testing experience make this a poor fit. No overlap in technical skills (no .NET, SQL, Python, React, Java, or integration development experience relevant to automotive testing). While the candidate has a compatible CS degree and is already in Korea (reducing sponsorship burden), the fundamental role mismatch (QA vs. backend/full-stack development), language barrier, and absence of automotive/embedded systems or testing expertise result in a very low match score."
+      "role_category": "backend",
+      "reasoning": "The job posting is in Korean and contains no explicit English-language description of technical requirements, technologies, or working language. Without a translated or English version of the full job description, it is impossible to definitively assess technology stack fit, specific skill requirements, language requirements, or visa sponsorship policy. The title 'Senior Service Engineer (Backend / Frontend)' suggests seniority level senior and backend focus, which aligns with the candidate's target roles and 2+ years of experience. The candidate's Computer Engineering degree matches the likely requirements. However, the posting's language is Korean, the candidate's Korean is only conversational (not business-fluent), and there is no explicit statement that English is the working language or that Korean is not required—raising significant concerns about communication and hiring process feasibility. The candidate's backend experience with .NET, SQL Server, Python, microservices, REST APIs, and AI/LLM integration are potentially relevant, but without visibility into the full job specification, no specific technology overlap can be confirmed. The posting does not mention E-7 visa sponsorship. A complete English translation or bilingual job description would be needed for a higher confidence match assessment."
     }
   ]
 }

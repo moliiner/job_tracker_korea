@@ -1,27 +1,17 @@
 {
-  "generated_at": "2026-12-18T15:59:58.299054",
+  "generated_at": "2026-12-19T15:16:37.710596",
   "threshold": 50,
   "top_offers": [],
   "today_all": [
     {
-      "company": "42dot",
-      "title": "Senior AI Engineer (Agent Harness & Evals)",
-      "link": "https://jooble.org/jdp/-8616677991661271618",
+      "company": "TRM Labs",
+      "title": "Senior / Staff Threat Intelligence Analyst, Hacks",
+      "link": "https://jooble.org/away/5391863478013780195",
       "source": "Jooble",
-      "match_score": 35,
+      "match_score": 30,
       "visa_likelihood": 0,
-      "role_category": "ai_engineer",
-      "reasoning": "The job posting is incomplete and truncated mid-description ('본 포지션은 Gleo AI의 Harness...'). Without the full role description, requirements, tech stack, seniority expectations, language requirements, or responsibilities, accurate matching is not possible. The title 'Senior AI Engineer (Agent Harness & Evals)' suggests a senior-level AI/LLM role at 42dot (Hyundai-affiliated autonomous vehicle company), which aligns with the candidate's LLM integration experience (Claude API, Streamlit, Python) and AI portfolio projects. However, the candidate's level (2+ years total experience, junior-mid tier) appears below 'Senior' expectation. The lack of job details prevents assessment of English proficiency requirements, Korean language needs, visa sponsorship willingness, specific tech stack match, and core responsibilities. The candidate's conversational Korean and E-7 visa requirement are relevant but cannot be evaluated without full job criteria."
-    },
-    {
-      "company": "42dot",
-      "title": "Senior Service Engineer (Backend / Frontend)",
-      "link": "https://jooble.org/jdp/7559329491871643931",
-      "source": "Jooble",
-      "match_score": 35,
-      "visa_likelihood": 0,
-      "role_category": "backend",
-      "reasoning": "The job posting is in Korean and contains no explicit English-language description of technical requirements, technologies, or working language. Without a translated or English version of the full job description, it is impossible to definitively assess technology stack fit, specific skill requirements, language requirements, or visa sponsorship policy. The title 'Senior Service Engineer (Backend / Frontend)' suggests seniority level senior and backend focus, which aligns with the candidate's target roles and 2+ years of experience. The candidate's Computer Engineering degree matches the likely requirements. However, the posting's language is Korean, the candidate's Korean is only conversational (not business-fluent), and there is no explicit statement that English is the working language or that Korean is not required—raising significant concerns about communication and hiring process feasibility. The candidate's backend experience with .NET, SQL Server, Python, microservices, REST APIs, and AI/LLM integration are potentially relevant, but without visibility into the full job specification, no specific technology overlap can be confirmed. The posting does not mention E-7 visa sponsorship. A complete English translation or bilingual job description would be needed for a higher confidence match assessment."
+      "role_category": "data_analyst",
+      "reasoning": "The job description is incomplete and heavily redacted (contains '&nbsp;...answer to that, end-to-end.' and other broken HTML fragments), making it impossible to fully assess the role. Based on the visible title 'Senior / Staff Threat Intelligence Analyst, Hacks' and fragments mentioning 'hack data', 'metrics', and 'system', this appears to be a cybersecurity threat intelligence role focused on data management and reporting. The candidate's profile is a software developer with strong data pipeline, SQL, and Python skills, but no demonstrated cybersecurity, threat intelligence, or hacking domain expertise. The role is senior/staff level (candidate has 2 years experience). The description does not mention visa sponsorship, language requirements, tech stack, or working language. Without clarity on whether this is a backend engineering, data engineering, or pure analyst role, and with no visible security or cybersecurity requirements listed in the candidate's CV, this is a poor match. The broken job description and lack of signals regarding visa sponsorship, working language, or technical stack further reduce confidence."
     }
   ]
 }

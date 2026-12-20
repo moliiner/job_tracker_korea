@@ -1,17 +1,6 @@
 {
-  "generated_at": "2026-12-19T15:16:37.710596",
+  "generated_at": "2026-12-20T15:29:32.948536",
   "threshold": 50,
   "top_offers": [],
-  "today_all": [
-    {
-      "company": "TRM Labs",
-      "title": "Senior / Staff Threat Intelligence Analyst, Hacks",
-      "link": "https://jooble.org/away/5391863478013780195",
-      "source": "Jooble",
-      "match_score": 30,
-      "visa_likelihood": 0,
-      "role_category": "data_analyst",
-      "reasoning": "The job description is incomplete and heavily redacted (contains '&nbsp;...answer to that, end-to-end.' and other broken HTML fragments), making it impossible to fully assess the role. Based on the visible title 'Senior / Staff Threat Intelligence Analyst, Hacks' and fragments mentioning 'hack data', 'metrics', and 'system', this appears to be a cybersecurity threat intelligence role focused on data management and reporting. The candidate's profile is a software developer with strong data pipeline, SQL, and Python skills, but no demonstrated cybersecurity, threat intelligence, or hacking domain expertise. The role is senior/staff level (candidate has 2 years experience). The description does not mention visa sponsorship, language requirements, tech stack, or working language. Without clarity on whether this is a backend engineering, data engineering, or pure analyst role, and with no visible security or cybersecurity requirements listed in the candidate's CV, this is a poor match. The broken job description and lack of signals regarding visa sponsorship, working language, or technical stack further reduce confidence."
-    }
-  ]
+  "today_all": []
 }

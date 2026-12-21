@@ -1,6 +1,17 @@
 {
-  "generated_at": "2026-12-20T15:29:32.948536",
+  "generated_at": "2026-12-21T19:37:38.653502",
   "threshold": 50,
   "top_offers": [],
-  "today_all": []
+  "today_all": [
+    {
+      "company": "42dot",
+      "title": "Senior SDV SW Connect Backend Engineer",
+      "link": "https://jooble.org/jdp/5446039071336256071",
+      "source": "Jooble",
+      "match_score": 35,
+      "visa_likelihood": 1,
+      "role_category": "backend",
+      "reasoning": "Role is a strong seniority and category match (Senior Backend Engineer for cloud-based vehicle data processing aligns with candidate's backend/.NET/Python expertise and ERP/WMS systems experience). Candidate has 2+ years professional backend experience, proven cloud/data handling skills (AWS SDK, SQL Server, async processing, retries, real-time data sync), and is already in Seoul. However, the job description is incomplete and in Korean, with no visible mention of specific technology stack, making it impossible to assess technical alignment (.NET, Python, Java, SQL Server not mentioned). No explicit mention of English as working language or Korean requirement level creates uncertainty about communication feasibility—candidate's Korean is conversational but not business-fluent, which may be insufficient for a senior role at a Korean automotive company. 42dot is a Hyundai affiliate known to hire foreigners, increasing sponsorship likelihood. Education match confirmed (Computer Engineering degree). Match score penalized due to job description incompleteness and Korean-language barrier risk for senior-level collaboration."
+    }
+  ]
 }

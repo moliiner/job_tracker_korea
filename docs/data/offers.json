@@ -1,6 +1,47 @@
 {
-  "generated_at": "2026-12-22T17:19:10.197844",
+  "generated_at": "2026-12-23T16:57:19.188826",
   "threshold": 50,
   "top_offers": [],
-  "today_all": []
+  "today_all": [
+    {
+      "company": "42dot",
+      "title": "Senior Backend Engineer (Intelligence Data Platform)",
+      "link": "https://jooble.org/jdp/8293176836663935054",
+      "source": "Jooble",
+      "match_score": 35,
+      "visa_likelihood": 0,
+      "role_category": "data_engineer",
+      "reasoning": "The job description is incomplete and provided only in Korean without English translation or detailed job requirements. The title 'Senior Backend Engineer (Intelligence Data Platform)' and the team mission description (data integration, processing, cleansing, data platform development) suggest a data engineering / backend role, which aligns with the candidate's target profile (data engineer, ETL, backend developer). However, without the full English job description, specific tech stack, seniority requirements, Korean language level, visa sponsorship policy, and salary information cannot be assessed. The candidate's strong ETL, SQL Server, Python, and data pipeline experience are relevant, but the incomplete listing prevents a high confidence match. Recommend requesting the complete English job description before proceeding with application."
+    },
+    {
+      "company": "42dot",
+      "title": "SW Test Engineer (SDV OS)",
+      "link": "https://jooble.org/jdp/-75843091671627074",
+      "source": "Jooble",
+      "match_score": 30,
+      "visa_likelihood": 0,
+      "role_category": "other",
+      "reasoning": "This is a SW Test Engineer (SDV OS) role at 42dot, focused on embedded systems testing and validation for autonomous vehicle software. The role is fundamentally a QA/testing role, NOT a backend, full-stack, data engineering, or ERP systems role that the candidate targets. While the candidate has Python and AWS experience, the role emphasizes C/C++/Rust for embedded environments, ISO 26262 automotive safety standards, HIL/SIL simulation, and vehicle testing automation—domains where the candidate has minimal demonstrated experience. The candidate's strengths (ERP/WMS systems, .NET backend, LLM integration, data ML pipelines) are orthogonal to this role's requirements. No Korean language requirement is stated, but the job description is in Korean, suggesting working knowledge may be needed (candidate is conversational only). The candidate's CV shows 2 years of professional experience, but seniority for this testing role is unclear from the offer. The candidate is based in Seoul and needs E-7 sponsorship; 42dot is a major South Korean autonomous vehicle company and likely sponsors visas, but the role itself is a poor fit for stated career goals. Match score reflects technical overlap (Python + AWS only) and misalignment with core testing/embedded expertise."
+    },
+    {
+      "company": "42dot",
+      "title": "Vehicle Security Validation Engineer",
+      "link": "https://jooble.org/jdp/-1453002901438371895",
+      "source": "Jooble",
+      "match_score": 20,
+      "visa_likelihood": 0,
+      "role_category": "other",
+      "reasoning": "Role is a Vehicle Security Validation Engineer—a QA/validation specialist position focused on automotive security testing, NOT a backend, full-stack, data, or AI engineering role. While the candidate has strong root-cause analysis, incident triage, and testing experience (pytest, CI/CD), the role requires deep domain expertise in vehicle security, embedded systems, and automotive controllers (CAN bus, firmware, ECUs)—none of which appear in the CV. The job description is written in Korean with minimal English context, suggesting business-level Korean is required; candidate is only conversational. No programming languages, frameworks, or technical tools from the CV are mentioned in the offer. The candidate's strengths (backend .NET/Python, LLM, ML, ERP/WMS) do not align with this automotive validation role. 42dot is a foreigner-friendly autonomous vehicle company, but the language barrier and domain mismatch (QA/validation vs. development) make this a poor fit. Visa sponsorship likelihood is modest (42dot does hire foreigners) but insufficient to overcome the fundamental role incompatibility and Korean language requirement."
+    },
+    {
+      "company": "42dot",
+      "title": "SDV Test Platform Engineer",
+      "link": "https://jooble.org/jdp/-7130749019243526400",
+      "source": "Jooble",
+      "match_score": 20,
+      "visa_likelihood": 0,
+      "role_category": "other",
+      "reasoning": "The position is an SDV (Software-Defined Vehicle) Test Platform Engineer focusing on automotive vehicle systems validation and test environment development (Kiosk, Simulator, HIL, SIL). While the candidate has strong backend (.NET, Python, SQL), data pipeline and testing (pytest, CI/CD) skills, this role is specialized in automotive domain engineering with no apparent overlap in technologies or prior experience. The job posting is in Korean with no English translation provided, strongly indicating business-level Korean proficiency is required—the candidate is only conversational and preparing for TOPIK. No mention of visa sponsorship, typical compensation, or explicit foreigner-friendly policies. The candidate's Computer Engineering degree matches, and 42dot is a known Korean automotive/mobility company that may sponsor E-7 visas for specialized roles, but the technical mismatch and Korean language barrier present significant obstacles. Low match score reflects domain specialization gap, lack of automotive/vehicle systems background, and language barrier despite visa sponsorship possibility."
+    }
+  ]
 }

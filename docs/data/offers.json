@@ -1,17 +1,6 @@
 {
-  "generated_at": "2026-12-25T16:57:23.906744",
+  "generated_at": "2026-12-26T15:58:29.747662",
   "threshold": 50,
   "top_offers": [],
-  "today_all": [
-    {
-      "company": "42dot",
-      "title": "Vehicle Cybersecurity Engineer",
-      "link": "https://jooble.org/jdp/-7948247261176165232",
-      "source": "Jooble",
-      "match_score": 20,
-      "visa_likelihood": 1,
-      "role_category": "other",
-      "reasoning": "Role is Vehicle Cybersecurity Engineer focused on automotive security requirements, threat modeling, penetration testing, and OS-level security—a specialized hardware/automotive security domain outside the candidate's core competencies (backend .NET/Python, data engineering, ERP/WMS systems, AI/LLM). Candidate has no automotive, vehicle communication, CAN bus, AUTOSAR, or penetration-testing experience. Job description is in Korean with no mention of English as a working language, requiring business-level Korean; candidate is conversational only and preparing for TOPIK. While candidate's security knowledge (RBAC, audit logging, SHA-256, incident triage, root-cause analysis) demonstrates security mindfulness, it does not substitute for automotive cybersecurity expertise. No overlap in required technologies. 42dot is a major Korean autonomous-vehicle company and likely sponsors E-7 for specialists, but role specificity and Korean language barrier create a poor fit. Education match is neutral (Computer Engineering is compatible but not sufficient). Candidate's strength is enterprise backend and data systems, not vehicle security."
-    }
-  ]
+  "today_all": []
 }

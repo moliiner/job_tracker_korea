@@ -1,27 +1,6 @@
 {
-  "generated_at": "2026-12-28T20:28:06.038266",
+  "generated_at": "2026-12-29T17:38:20.132465",
   "threshold": 50,
   "top_offers": [],
-  "today_all": [
-    {
-      "company": "42dot",
-      "title": "Senior Software Engineer (In-Vehicle Communication Platform)",
-      "link": "https://jooble.org/jdp/-9171062661376996442",
-      "source": "Jooble",
-      "match_score": 40,
-      "visa_likelihood": 1,
-      "role_category": "backend",
-      "reasoning": "Role is a Senior Software Engineer for in-vehicle communication middleware (automotive/SDV domain). The job description is in Korean with minimal English detail provided. The role requires deep expertise in vehicle communication protocols (DDS, SOME/IP, Zenoh), embedded systems, real-time SoC optimization, and likely C/C++ — none of which are core to the candidate's CV (which emphasizes .NET, Python, React, SQL Server, ERP/WMS, and Python ML). The candidate has only 2 years of professional experience and no automotive, embedded systems, real-time middleware, or vehicle communication background. While the candidate has Linux experience and could theoretically learn these domains, the gap is substantial. The job description lacks explicit English/Korean language requirements and working language clarity, making visa sponsorship and communication feasibility uncertain. Education match is positive (Computer Engineering degree). Match score reflects poor technical fit despite senior title and Korea-based location match."
-    },
-    {
-      "company": "42dot",
-      "title": "Senior HR Business Partner (HRBP)",
-      "link": "https://jooble.org/jdp/967578958288801679",
-      "source": "Jooble",
-      "match_score": 10,
-      "visa_likelihood": 0,
-      "role_category": "other",
-      "reasoning": "This is a Senior HR Business Partner (HRBP) role at 42dot, a mobility AI company. The role is fundamentally a human resources / people management position, not a software engineering, data engineering, backend, or AI engineering role. The candidate is a Software Developer with 2+ years of professional experience in .NET, Python, SQL Server, React.js, and ERP/WMS systems — none of which are relevant to an HRBP position. The job description provided contains only high-level company mission and team information with no technical requirements, job responsibilities, or specific skills listed. The role title explicitly indicates senior HR focus (Business Partner), which is orthogonal to the candidate's entire professional background and stated target roles (backend, full-stack, data engineer, ERP systems, AI/LLM developer). No technical skills, programming languages, frameworks, or tools are mentioned in the offer. The candidate's Computer Engineering degree, while strong academically, does not align with an HR-focused career path. The offer lacks detail on English working language, Korean language requirements, visa sponsorship eligibility, and foreigner-friendliness — all critical for a visa-sponsored foreigner. This is a severe mismatch."
-    }
-  ]
+  "today_all": []
 }
